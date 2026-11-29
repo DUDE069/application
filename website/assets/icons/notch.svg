@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="notchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0078D4" />
+      <stop offset="100%" stop-color="#60CDFF" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="40" height="32" rx="8" fill="#1e1e1e" stroke="#333" stroke-width="2"/>
+  <rect x="14" y="8" width="20" height="10" rx="5" fill="url(#notchGrad)"/>
+  <circle cx="20" cy="13" r="2" fill="#ffffff"/>
+  <circle cx="28" cy="13" r="2" fill="#ffffff" opacity="0.6"/>
+  <path d="M12 28 C18 22, 30 22, 36 28" stroke="#60CDFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>

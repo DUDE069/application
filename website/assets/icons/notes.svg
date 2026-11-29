@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="noteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#107C41" />
+      <stop offset="100%" stop-color="#28A745" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="6" width="32" height="36" rx="6" fill="#1c2b20" stroke="#28A745" stroke-width="1.5"/>
+  <rect x="14" y="14" width="20" height="4" rx="2" fill="url(#noteGrad)"/>
+  <rect x="14" y="22" width="16" height="3" rx="1.5" fill="#a0aec0"/>
+  <rect x="14" y="28" width="20" height="3" rx="1.5" fill="#a0aec0"/>
+  <rect x="14" y="34" width="10" height="3" rx="1.5" fill="#28A745"/>
+  <circle cx="36" cy="38" r="6" fill="#28A745"/>
+  <path d="M34 38 L35.5 39.5 L38.5 36.5" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUDE Windows Utilities - Software Store</title>
+  <meta name="description" content="Official distribution hub for DUDE Windows utilities: Activity Notch, Quick Notes, Keyboard Sound Effects, and more.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+</head>
+<body class="fluent-theme">
+
+  <!-- Navigation Bar -->
+  <header class="header-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <img src="assets/icons/logo.svg" alt="DUDE Logo" class="brand-icon">
+        <div class="brand-text">
+          <h1>DUDE Utilities</h1>
+          <span class="badge-subtitle">Windows 11 Software Hub</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#quick-install" class="nav-link">Quick Install</a>
+        <a href="#catalog" class="nav-link">Applications</a>
+        <a href="#safety-guide" class="nav-link">Safety & SmartScreen</a>
+        <a href="https://github.com/DUDE069/application" target="_blank" rel="noopener" class="btn-github">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-badge">Zero Setup Required * 100% Free & Standalone</div>
+      <h2>High-Performance Windows Desktop Utilities</h2>
+      <p class="hero-subtitle">
+        Engineered for speed, offline privacy, and zero background bloat. No VS Code, Python, Node.js, or development tools needed.
+      </p>
+
+      <!-- Terminal One-Liner Box -->
+      <div class="quick-terminal-card" id="quick-install">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">1-Click PowerShell Universal Installer</span>
+          <span class="terminal-hint">No Admin Needed</span>
+        </div>
+        <div class="terminal-body">
+          <code id="install-cmd">powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/DUDE069/application/main/install.ps1 | iex"</code>
+          <button id="copy-btn" class="btn-copy" onclick="copyInstallCommand()">
+            <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="copy-text">Copy Command</span>
+          </button>
+        </div>
+        <div class="terminal-footer">
+          Press <kbd>Win + X</kbd> &rarr; Click <b>Terminal</b> or <b>PowerShell</b> &rarr; Paste and press <kbd>Enter</kbd>. Installs utilities directly to a clean <b>DUDE Applications</b> folder on your Desktop!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Software Catalog -->
+  <main class="catalog-section" id="catalog">
+    <div class="section-header">
+      <div>
+        <h3 class="section-title">Available Applications</h3>
+        <p class="section-desc">Download standalone setup installers or portable packages individually.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-controls">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="System Utility">System</button>
+        <button class="filter-btn" data-category="Productivity">Productivity</button>
+        <button class="filter-btn" data-category="Audio & Personalization">Audio</button>
+      </div>
+    </div>
+
+    <!-- Application Grid (Loaded dynamically from apps.json) -->
+    <div id="apps-grid" class="apps-grid">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading application catalog...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Safety & SmartScreen Guide -->
+  <section class="safety-section" id="safety-guide">
+    <div class="safety-card">
+      <div class="safety-header">
+        <div class="safety-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#0078D4"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <div>
+          <h4>Windows SmartScreen Guide (Why "Unknown Publisher" Appears)</h4>
+          <p class="safety-subtext">Safe, transparent, open-source Windows software.</p>
+        </div>
+      </div>
+      <div class="safety-content">
+        <p>
+          Because these utilities are personal, open-source projects without a commercial corporate Extended Validation (EV) certificate ($400+/year), Windows Defender SmartScreen may display a blue warning screen on the very first launch:
+        </p>
+        <div class="smartscreen-steps">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <b>Click "More info"</b>
+            <p>On the blue Windows protected your PC popup, click the underlined "More info" link.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <b>Click "Run anyway"</b>
+            <p>The "Run anyway" button will appear at the bottom. Click it to launch immediately.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <b>100% Offline & Safe</b>
+            <p>Zero telemetry, zero ads, no admin UAC permissions needed. Check the full source on GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>Maintained by <a href="https://github.com/DUDE069" target="_blank" rel="noopener">DUDE069</a> &bull; Distributed via GitHub Releases &bull; Windows 10/11 Compatible</p>
+      <p class="footer-note">Clean per-user installation in <code>%LocalAppData%\Programs</code> &bull; Built with Rust, Tauri & Win32</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0078D4" />
+      <stop offset="100%" stop-color="#00BCF2" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="16" height="16" rx="3" fill="url(#winGrad)"/>
+  <rect x="26" y="6" width="16" height="16" rx="3" fill="url(#winGrad)"/>
+  <rect x="6" y="26" width="16" height="16" rx="3" fill="url(#winGrad)"/>
+  <rect x="26" y="26" width="16" height="16" rx="3" fill="url(#winGrad)"/>
+</svg>

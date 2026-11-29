@@ -1,0 +1,125 @@
+{
+  "$schema": "./apps.schema.json",
+  "repository": "DUDE069/application",
+  "name": "DUDE Windows Utilities Hub",
+  "description": "Curated collection of high-performance, standalone Windows desktop utilities.",
+  "version": "1.0.0",
+  "homepage": "https://dude069.github.io/application/",
+  "apps": [
+    {
+      "id": "activity-notch",
+      "name": "Activity Notch (REA Dynamic Island)",
+      "tagline": "Interactive Dynamic Island notch with live system telemetry, media control, and productivity tools.",
+      "version": "1.0.0",
+      "published": true,
+      "category": "System Utility",
+      "executable": "INSANE-Notch.exe",
+      "supports_startup": true,
+      "startup_key": "DudeActivityNotch",
+      "size": "14.1 MB",
+      "min_os": "Windows 10 / 11 (64-bit)",
+      "download_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-activity-notch/INSANE-Notch-v1.0.0.zip",
+      "installer_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-activity-notch/INSANE-Notch-Installer.exe",
+      "icon": "assets/icons/notch.svg",
+      "description": "Anchors an interactive Dynamic Island notch at the top of your screen. Features 60 FPS physics animations, real-time CPU/RAM/battery telemetry, WASAPI volume scrubber, media player controls, quick clipboard manager, and fullscreen 3D auto-hide.",
+      "features": [
+        "Top-anchored floating notch with click-through passthrough in idle mode",
+        "Live CPU, RAM, Disk I/O, Battery, and WASAPI volume controls",
+        "Media player widget with spinning vinyl animation & lyrics ticker",
+        "Searchable SQLite clipboard manager & quick notes scratchpad",
+        "Fullscreen game/video auto-hide detection"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "notes": "Initial standalone release with dynamic morphology and hardware telemetry."
+        }
+      ]
+    },
+    {
+      "id": "quick-notes",
+      "name": "Quick Notes (INSANE-NOTES)",
+      "tagline": "Ultra-lightweight, zero-hide offline markdown and rich note workspace.",
+      "version": "1.0.0",
+      "published": true,
+      "category": "Productivity",
+      "executable": "INSANE-NOTES.exe",
+      "supports_startup": true,
+      "startup_key": "DudeQuickNotes",
+      "size": "12.5 MB",
+      "min_os": "Windows 10 / 11 (64-bit)",
+      "download_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-quick-notes/INSANE-NOTES-v1.0.0.zip",
+      "installer_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-quick-notes/INSANE-NOTES-Installer.exe",
+      "icon": "assets/icons/notes.svg",
+      "description": "Engineered for speed with SQLite WAL mode and FTS5 full-text search. Starts in under 350ms with less than 50MB RAM usage. Designed around the Zero-Hide principle with persistent formatting tools and instant search.",
+      "features": [
+        "Instant cold startup (<350ms) and minimal RAM footprint (<50MB)",
+        "SQLite 3 WAL mode with sub-2ms FTS5 ranked full-text search",
+        "Zero-Hide UI: all formatting and navigation tools accessible without menus",
+        "Markdown, rich text, and Evernote ENEX/ENML import and export",
+        "Autosave with database triggers and zero cloud dependency"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "notes": "Initial release with FTS5 search and persistent tri-engine workspace."
+        }
+      ]
+    },
+    {
+      "id": "keyboard-sound-effects",
+      "name": "Keyboard Sound Studio",
+      "tagline": "Ultra-low-latency mechanical switch acoustics for any Windows keyboard.",
+      "version": "1.0.0",
+      "published": true,
+      "category": "Audio & Personalization",
+      "executable": "KeyboardSoundStudio.exe",
+      "supports_startup": true,
+      "startup_key": "DudeKeyboardSounds",
+      "size": "6.6 MB",
+      "min_os": "Windows 10 / 11 (64-bit)",
+      "download_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-keyboard-sound-effects/KeyboardSoundStudio-v1.0.0.zip",
+      "installer_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-keyboard-sound-effects/KeyboardSoundStudio-Installer.exe",
+      "icon": "assets/icons/keyboard.svg",
+      "description": "High-performance native Windows audio engine using direct WASAPI streams to play realistic mechanical keyboard switch sound effects with near-zero latency (<5ms). Supports custom soundpacks and per-key profiles.",
+      "features": [
+        "Native WASAPI exclusive/shared streaming engine with <5ms audio latency",
+        "Multiple mechanical switch acoustics (Clicky Blue, Tactile Brown, Linear Red)",
+        "Lightweight background tray operation with minimal CPU overhead",
+        "Extensible custom soundpack folder support",
+        "Global keyboard hook with zero keylogging or telemetry"
+      ],
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "notes": "Initial release featuring WASAPI low-latency engine and default soundpacks."
+        }
+      ]
+    },
+    {
+      "id": "video-looper",
+      "name": "Video Looper Pro",
+      "tagline": "Seamless frame-accurate background video player.",
+      "version": "0.1.0",
+      "published": false,
+      "category": "Media",
+      "executable": "VideoLooper.exe",
+      "supports_startup": false,
+      "startup_key": "DudeVideoLooper",
+      "size": "0 MB",
+      "min_os": "Windows 10 / 11 (64-bit)",
+      "download_url": "",
+      "installer_url": "",
+      "icon": "assets/icons/media.svg",
+      "description": "Experimental video player for gapless video looping and wallpaper effects.",
+      "features": [
+        "Frame-accurate loop point markers",
+        "Hardware-accelerated decode"
+      ],
+      "changelog": []
+    }
+  ]
+}
