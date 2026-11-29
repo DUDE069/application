@@ -44,19 +44,34 @@ function renderApps(apps) {
 
   grid.innerHTML = apps.map(app => {
     const featuresList = (app.features || []).slice(0, 4).map(f => `<li>${escapeHtml(f)}</li>`).join("");
-    const downloadInstaller = app.installer_url ? `
-      <a href="${app.installer_url}" class="btn-download-primary" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Download Setup (.exe)
-      </a>
-    ` : "";
-
-    const downloadZip = app.download_url ? `
-      <a href="${app.download_url}" class="btn-download-secondary" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><line x1="10" y1="12" x2="14" y2="12"></line></svg>
-        Download Portable (.zip)
-      </a>
-    ` : "";
+    
+    let downloadButtons = "";
+    if (app.installer_url && app.download_url) {
+      downloadButtons = `
+        <a href="${app.installer_url}" class="btn-download-primary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Setup (.exe)
+        </a>
+        <a href="${app.download_url}" class="btn-download-secondary" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+          Download Portable (.zip)
+        </a>
+      `;
+    } else if (app.installer_url) {
+      downloadButtons = `
+        <a href="${app.installer_url}" class="btn-download-primary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Setup (.exe)
+        </a>
+      `;
+    } else if (app.download_url) {
+      downloadButtons = `
+        <a href="${app.download_url}" class="btn-download-primary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"></polyline><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+          Download Package (.zip)
+        </a>
+      `;
+    }
 
     return `
       <article class="app-card" data-category="${escapeHtml(app.category)}">
@@ -79,8 +94,7 @@ function renderApps(apps) {
         </ul>
 
         <div class="app-actions">
-          ${downloadInstaller}
-          ${downloadZip}
+          ${downloadButtons}
         </div>
       </article>
     `;
