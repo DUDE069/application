@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function fetchAppsCatalog() {
   const grid = document.getElementById("apps-grid");
   try {
-    const response = await fetch("apps.json");
+    const response = await fetch("apps.json?t=" + new Date().getTime());
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }

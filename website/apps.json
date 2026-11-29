@@ -50,7 +50,7 @@
       "size": "12.5 MB",
       "min_os": "Windows 10 / 11 (64-bit)",
       "download_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-quick-notes/INSANE-NOTES-v1.0.0.zip",
-      "installer_url": "",
+      "installer_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-quick-notes/INSANE-NOTES-Installer.exe",
       "icon": "assets/icons/notes.svg",
       "description": "Engineered for speed with SQLite WAL mode and FTS5 full-text search. Starts in under 350ms with less than 50MB RAM usage. Designed around the Zero-Hide principle with persistent formatting tools and instant search.",
       "features": [
@@ -81,7 +81,7 @@
       "size": "6.6 MB",
       "min_os": "Windows 10 / 11 (64-bit)",
       "download_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-keyboard-sound-effects/KeyboardSoundStudio-v1.0.0-windows-x64.zip",
-      "installer_url": "",
+      "installer_url": "https://github.com/DUDE069/application/releases/download/v1.0.0-keyboard-sound-effects/KeyboardSoundStudio-Installer.exe",
       "icon": "assets/icons/keyboard.svg",
       "description": "High-performance native Windows audio engine using direct WASAPI streams to play realistic mechanical keyboard switch sound effects with near-zero latency (<5ms). Supports custom soundpacks and per-key profiles.",
       "features": [
