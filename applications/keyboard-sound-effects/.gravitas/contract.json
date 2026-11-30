@@ -1,0 +1,27 @@
+{
+  "mode": "implement",
+  "objective": "Build a lightweight, native Windows 11 low-latency keyboard sound engine with WASAPI and Raw Input",
+  "acceptance_criteria": [
+    "Conduct structured reverse-engineering audit of Mechvibes 3 and document in ARCHITECTURE_AUDIT.md",
+    "Acquire, programmatically verify, onset-trim (-45dBFS zero crossing), peak-normalize sound library and output config/asset-licenses.json with SHA-256",
+    "Implement Win32 Raw Input (RIDEV_INPUTSINK + HWND_MESSAGE) with scancode bitset tracking to filter OS auto-repeat",
+    "Implement lock-free SPSC event queue between input and audio threads",
+    "Implement WASAPI Event-Driven Shared Mode audio engine with MMCSS Pro Audio scheduling and preloaded 32-bit float PCM buffers",
+    "Implement pre-allocated 32-64 voice polyphonic pool with voice stealing, micro-fades, and master soft-clipping limiter (tanh)",
+    "Implement audio device hot-swap recovery with IMMNotificationClient",
+    "Support sound pack schema (WAV/OGG) and custom pack import with validation",
+    "Implement lightweight native UI and system tray lifecycle with zero background GPU and minimal RAM",
+    "Support HKCU Run autostart, global mute hotkey, atomic JSON settings",
+    "Conduct empirical benchmarks and document in BENCHMARK_REPORT.md",
+    "Provide complete runnable build, README.md, and ensure 100% offline operation"
+  ],
+  "non_goals": [
+    "Do not log keystrokes or translate scancodes to unicode text (anti-keylogging invariant)",
+    "Do not use Electron or heavy web-view frameworks for background runtime",
+    "Do not use polling loops or blocking audio calls"
+  ],
+  "risk": "medium",
+  "budget": "balanced",
+  "allowed_write_scope": ["."],
+  "verification": "external"
+}

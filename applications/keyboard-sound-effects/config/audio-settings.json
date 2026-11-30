@@ -1,0 +1,11 @@
+{
+  "master_volume": 0.25,
+  "sound_enabled": true,
+  "spatial_audio": true,
+  "continuous_hold": false,
+  "release_sound": true,
+  "selected_device_id": null,
+  "active_soundpack": "default",
+  "global_mute_hotkey": "Ctrl+Shift+M",
+  "start_with_windows": true
+}

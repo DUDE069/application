@@ -1,0 +1,418 @@
+{
+  "AltLeft": {
+    "press": "AltLeft_press.wav",
+    "release": "AltLeft_release.wav"
+  },
+  "AltRight": {
+    "press": "AltRight_press.wav",
+    "release": "AltRight_release.wav"
+  },
+  "ArrowDown": {
+    "press": "ArrowDown_press.wav",
+    "release": "ArrowDown_release.wav"
+  },
+  "ArrowLeft": {
+    "press": "ArrowLeft_press.wav",
+    "release": "ArrowLeft_release.wav"
+  },
+  "ArrowRight": {
+    "press": "ArrowRight_press.wav",
+    "release": "ArrowRight_release.wav"
+  },
+  "ArrowUp": {
+    "press": "ArrowUp_press.wav",
+    "release": "ArrowUp_release.wav"
+  },
+  "Backquote": {
+    "press": "Backquote_press.wav",
+    "release": "Backquote_release.wav"
+  },
+  "Backslash": {
+    "press": "Backslash_press.wav",
+    "release": "Backslash_release.wav"
+  },
+  "Backspace": {
+    "press": "Backspace_press.wav",
+    "release": "Backspace_release.wav"
+  },
+  "BracketLeft": {
+    "press": "BracketLeft_press.wav",
+    "release": "BracketLeft_release.wav"
+  },
+  "BracketRight": {
+    "press": "BracketRight_press.wav",
+    "release": "BracketRight_release.wav"
+  },
+  "CapsLock": {
+    "press": "CapsLock_press.wav",
+    "release": "CapsLock_release.wav"
+  },
+  "Comma": {
+    "press": "Comma_press.wav",
+    "release": "Comma_release.wav"
+  },
+  "ContextMenu": {
+    "press": "ContextMenu_press.wav",
+    "release": "ContextMenu_release.wav"
+  },
+  "ControlLeft": {
+    "press": "ControlLeft_press.wav",
+    "release": "ControlLeft_release.wav"
+  },
+  "ControlRight": {
+    "press": "ControlRight_press.wav",
+    "release": "ControlRight_release.wav"
+  },
+  "Delete": {
+    "press": "Delete_press.wav",
+    "release": "Delete_release.wav"
+  },
+  "Digit0": {
+    "press": "Digit0_press.wav",
+    "release": "Digit0_release.wav"
+  },
+  "Digit1": {
+    "press": "Digit1_press.wav",
+    "release": "Digit1_release.wav"
+  },
+  "Digit2": {
+    "press": "Digit2_press.wav",
+    "release": "Digit2_release.wav"
+  },
+  "Digit3": {
+    "press": "Digit3_press.wav",
+    "release": "Digit3_release.wav"
+  },
+  "Digit4": {
+    "press": "Digit4_press.wav",
+    "release": "Digit4_release.wav"
+  },
+  "Digit5": {
+    "press": "Digit5_press.wav",
+    "release": "Digit5_release.wav"
+  },
+  "Digit6": {
+    "press": "Digit6_press.wav",
+    "release": "Digit6_release.wav"
+  },
+  "Digit7": {
+    "press": "Digit7_press.wav",
+    "release": "Digit7_release.wav"
+  },
+  "Digit8": {
+    "press": "Digit8_press.wav",
+    "release": "Digit8_release.wav"
+  },
+  "Digit9": {
+    "press": "Digit9_press.wav",
+    "release": "Digit9_release.wav"
+  },
+  "End": {
+    "press": "End_press.wav",
+    "release": "End_release.wav"
+  },
+  "Enter": {
+    "press": "Enter_press.wav",
+    "release": "Enter_release.wav"
+  },
+  "Equal": {
+    "press": "Equal_press.wav",
+    "release": "Equal_release.wav"
+  },
+  "Escape": {
+    "press": "Escape_press.wav",
+    "release": "Escape_release.wav"
+  },
+  "F1": {
+    "press": "F1_press.wav",
+    "release": "F1_release.wav"
+  },
+  "F10": {
+    "press": "F10_press.wav",
+    "release": "F10_release.wav"
+  },
+  "F11": {
+    "press": "F11_press.wav",
+    "release": "F11_release.wav"
+  },
+  "F12": {
+    "press": "F12_press.wav",
+    "release": "F12_release.wav"
+  },
+  "F2": {
+    "press": "F2_press.wav",
+    "release": "F2_release.wav"
+  },
+  "F3": {
+    "press": "F3_press.wav",
+    "release": "F3_release.wav"
+  },
+  "F4": {
+    "press": "F4_press.wav",
+    "release": "F4_release.wav"
+  },
+  "F5": {
+    "press": "F5_press.wav",
+    "release": "F5_release.wav"
+  },
+  "F6": {
+    "press": "F6_press.wav",
+    "release": "F6_release.wav"
+  },
+  "F7": {
+    "press": "F7_press.wav",
+    "release": "F7_release.wav"
+  },
+  "F8": {
+    "press": "F8_press.wav",
+    "release": "F8_release.wav"
+  },
+  "F9": {
+    "press": "F9_press.wav",
+    "release": "F9_release.wav"
+  },
+  "Home": {
+    "press": "Home_press.wav",
+    "release": "Home_release.wav"
+  },
+  "Insert": {
+    "press": "Insert_press.wav",
+    "release": "Insert_release.wav"
+  },
+  "KeyA": {
+    "press": "KeyA_press.wav",
+    "release": "KeyA_release.wav"
+  },
+  "KeyB": {
+    "press": "KeyB_press.wav",
+    "release": "KeyB_release.wav"
+  },
+  "KeyC": {
+    "press": "KeyC_press.wav",
+    "release": "KeyC_release.wav"
+  },
+  "KeyD": {
+    "press": "KeyD_press.wav",
+    "release": "KeyD_release.wav"
+  },
+  "KeyE": {
+    "press": "KeyE_press.wav",
+    "release": "KeyE_release.wav"
+  },
+  "KeyF": {
+    "press": "KeyF_press.wav",
+    "release": "KeyF_release.wav"
+  },
+  "KeyG": {
+    "press": "KeyG_press.wav",
+    "release": "KeyG_release.wav"
+  },
+  "KeyH": {
+    "press": "KeyH_press.wav",
+    "release": "KeyH_release.wav"
+  },
+  "KeyI": {
+    "press": "KeyI_press.wav",
+    "release": "KeyI_release.wav"
+  },
+  "KeyJ": {
+    "press": "KeyJ_press.wav",
+    "release": "KeyJ_release.wav"
+  },
+  "KeyK": {
+    "press": "KeyK_press.wav",
+    "release": "KeyK_release.wav"
+  },
+  "KeyL": {
+    "press": "KeyL_press.wav",
+    "release": "KeyL_release.wav"
+  },
+  "KeyM": {
+    "press": "KeyM_press.wav",
+    "release": "KeyM_release.wav"
+  },
+  "KeyN": {
+    "press": "KeyN_press.wav",
+    "release": "KeyN_release.wav"
+  },
+  "KeyO": {
+    "press": "KeyO_press.wav",
+    "release": "KeyO_release.wav"
+  },
+  "KeyP": {
+    "press": "KeyP_press.wav",
+    "release": "KeyP_release.wav"
+  },
+  "KeyQ": {
+    "press": "KeyQ_press.wav",
+    "release": "KeyQ_release.wav"
+  },
+  "KeyR": {
+    "press": "KeyR_press.wav",
+    "release": "KeyR_release.wav"
+  },
+  "KeyS": {
+    "press": "KeyS_press.wav",
+    "release": "KeyS_release.wav"
+  },
+  "KeyT": {
+    "press": "KeyT_press.wav",
+    "release": "KeyT_release.wav"
+  },
+  "KeyU": {
+    "press": "KeyU_press.wav",
+    "release": "KeyU_release.wav"
+  },
+  "KeyV": {
+    "press": "KeyV_press.wav",
+    "release": "KeyV_release.wav"
+  },
+  "KeyW": {
+    "press": "KeyW_press.wav",
+    "release": "KeyW_release.wav"
+  },
+  "KeyX": {
+    "press": "KeyX_press.wav",
+    "release": "KeyX_release.wav"
+  },
+  "KeyY": {
+    "press": "KeyY_press.wav",
+    "release": "KeyY_release.wav"
+  },
+  "KeyZ": {
+    "press": "KeyZ_press.wav",
+    "release": "KeyZ_release.wav"
+  },
+  "MetaLeft": {
+    "press": "MetaLeft_press.wav",
+    "release": "MetaLeft_release.wav"
+  },
+  "MetaRight": {
+    "press": "MetaRight_press.wav",
+    "release": "MetaRight_release.wav"
+  },
+  "Minus": {
+    "press": "Minus_press.wav",
+    "release": "Minus_release.wav"
+  },
+  "NumLock": {
+    "press": "NumLock_press.wav",
+    "release": "NumLock_release.wav"
+  },
+  "Numpad0": {
+    "press": "Numpad0_press.wav",
+    "release": "Numpad0_release.wav"
+  },
+  "Numpad1": {
+    "press": "Numpad1_press.wav",
+    "release": "Numpad1_release.wav"
+  },
+  "Numpad2": {
+    "press": "Numpad2_press.wav",
+    "release": "Numpad2_release.wav"
+  },
+  "Numpad3": {
+    "press": "Numpad3_press.wav",
+    "release": "Numpad3_release.wav"
+  },
+  "Numpad4": {
+    "press": "Numpad4_press.wav",
+    "release": "Numpad4_release.wav"
+  },
+  "Numpad5": {
+    "press": "Numpad5_press.wav",
+    "release": "Numpad5_release.wav"
+  },
+  "Numpad6": {
+    "press": "Numpad6_press.wav",
+    "release": "Numpad6_release.wav"
+  },
+  "Numpad7": {
+    "press": "Numpad7_press.wav",
+    "release": "Numpad7_release.wav"
+  },
+  "Numpad8": {
+    "press": "Numpad8_press.wav",
+    "release": "Numpad8_release.wav"
+  },
+  "Numpad9": {
+    "press": "Numpad9_press.wav",
+    "release": "Numpad9_release.wav"
+  },
+  "NumpadAdd": {
+    "press": "NumpadAdd_press.wav",
+    "release": "NumpadAdd_release.wav"
+  },
+  "NumpadDecimal": {
+    "press": "NumpadDecimal_press.wav",
+    "release": "NumpadDecimal_release.wav"
+  },
+  "NumpadDivide": {
+    "press": "NumpadDivide_press.wav",
+    "release": "NumpadDivide_release.wav"
+  },
+  "NumpadEnter": {
+    "press": "NumpadEnter_press.wav",
+    "release": "NumpadEnter_release.wav"
+  },
+  "NumpadMultiply": {
+    "press": "NumpadMultiply_press.wav",
+    "release": "NumpadMultiply_release.wav"
+  },
+  "NumpadSubtract": {
+    "press": "NumpadSubtract_press.wav",
+    "release": "NumpadSubtract_release.wav"
+  },
+  "PageDown": {
+    "press": "PageDown_press.wav",
+    "release": "PageDown_release.wav"
+  },
+  "PageUp": {
+    "press": "PageUp_press.wav",
+    "release": "PageUp_release.wav"
+  },
+  "Pause": {
+    "press": "Pause_press.wav",
+    "release": "Pause_release.wav"
+  },
+  "Period": {
+    "press": "Period_press.wav",
+    "release": "Period_release.wav"
+  },
+  "PrintScreen": {
+    "press": "PrintScreen_press.wav",
+    "release": "PrintScreen_release.wav"
+  },
+  "Quote": {
+    "press": "Quote_press.wav",
+    "release": "Quote_release.wav"
+  },
+  "ScrollLock": {
+    "press": "ScrollLock_press.wav",
+    "release": "ScrollLock_release.wav"
+  },
+  "Semicolon": {
+    "press": "Semicolon_press.wav",
+    "release": "Semicolon_release.wav"
+  },
+  "ShiftLeft": {
+    "press": "ShiftLeft_press.wav",
+    "release": "ShiftLeft_release.wav"
+  },
+  "ShiftRight": {
+    "press": "ShiftRight_press.wav",
+    "release": "ShiftRight_release.wav"
+  },
+  "Slash": {
+    "press": "Slash_press.wav",
+    "release": "Slash_release.wav"
+  },
+  "Space": {
+    "press": "Space_press.wav",
+    "release": "Space_release.wav"
+  },
+  "Tab": {
+    "press": "Tab_press.wav",
+    "release": "Tab_release.wav"
+  }
+}

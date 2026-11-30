@@ -1,0 +1,2130 @@
+{
+  "pipeline_version": "1.0.0",
+  "dsp_specifications": {
+    "target_sample_rate": 48000,
+    "target_channels": 2,
+    "onset_threshold_dbfs": -45.0,
+    "max_duration_ms": 380.0,
+    "peak_target_dbfs": -1.0,
+    "tail_fade_ms": 8.0
+  },
+  "source_repository": {
+    "primary_source_requested": "Pixabay Sound Effects (https://pixabay.com/sound-effects/)",
+    "primary_source_status": "Blocked by HTTP 403 (Anti-Bot / Cloudflare Protection)",
+    "fallback_source": "Verified MIT/CC0 Mechanical Keyboard Switch Acoustics (Mechvibes Reference Repository)",
+    "fallback_url": "https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/cherrymx-blue-abs",
+    "license": "MIT"
+  },
+  "assets": [
+    {
+      "key_code": "AltLeft",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/AltLeft_press.wav",
+      "duration_ms": 104.42,
+      "sha256": "36686f0c180a0390d904eb5ed6e8162b4ad5c0e70554b8ac456a13614a22e116",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "AltLeft",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/AltLeft_release.wav",
+      "duration_ms": 107.0,
+      "sha256": "26364afed3d0400fd042e2f4f02200df75299029806d03c393429f4b61e09357",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "AltRight",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/AltRight_press.wav",
+      "duration_ms": 90.04,
+      "sha256": "a9aaab5e4b55bce05bd385ad33cd282e404f9415f8f51a840a30d92c32d2fc3e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "AltRight",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/AltRight_release.wav",
+      "duration_ms": 91.48,
+      "sha256": "c0a25407fb9ccdf154a85bb110735f68569305bd940d12fd4b71f7c887885b2c",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowDown",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowDown_press.wav",
+      "duration_ms": 86.35,
+      "sha256": "2600d72020ca976ab9d6e3edcd1d041abd9e9ec1ec5464bc81743b4f9c77eb6e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowDown",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowDown_release.wav",
+      "duration_ms": 89.33,
+      "sha256": "3e6dc241e1973909beccda608229897c44b94331ca9f833a9c94a79dc0ee9d81",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowLeft",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowLeft_press.wav",
+      "duration_ms": 82.52,
+      "sha256": "b45c196457cc8d8febaafbfb5c99673f9e70f063f0aa6f417541f89a03c1a9a2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowLeft",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowLeft_release.wav",
+      "duration_ms": 84.25,
+      "sha256": "19aad43d779463d7fee20a3a6ef016d218cabcd1870abad9d0e488ef23717a94",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowRight",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowRight_press.wav",
+      "duration_ms": 89.69,
+      "sha256": "08f7825e1da6f99fc179c5524f889fc348ca7aea50a75fc5b7c246b5ed61aa8c",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowRight",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowRight_release.wav",
+      "duration_ms": 91.52,
+      "sha256": "250e4dc89e0bc390adf00c615ca047810404569834271dc48defc868bed5a7b9",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowUp",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowUp_press.wav",
+      "duration_ms": 77.81,
+      "sha256": "9fb069043116f844a5661dce4054234067dde0d11a2923befe77be0c72d20190",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ArrowUp",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/ArrowUp_release.wav",
+      "duration_ms": 79.52,
+      "sha256": "1b68307301eb86fce12123ec3a55bad9aefab70128f38da7bef2aa56adeaff6f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Backquote",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Backquote_press.wav",
+      "duration_ms": 95.54,
+      "sha256": "f20991c7aea95c921d9f32f0d0e34e6abff8a8bc2750ccee00d7521ab7949455",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Backquote",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Backquote_release.wav",
+      "duration_ms": 97.5,
+      "sha256": "4748522f821084b1c5d7f34841b21d319a90c41eab10e79510964c13512afbf6",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Backslash",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Backslash_press.wav",
+      "duration_ms": 89.38,
+      "sha256": "179a26740f583d87c413721bd0fe9d53ca37daee482919c6e5b12e31aebb9f5c",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Backslash",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Backslash_release.wav",
+      "duration_ms": 90.88,
+      "sha256": "5e211a7b88541d5cc8f7754e15fd49d1db313fcc8431540ceb19d774c5931bd7",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Backspace",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Backspace_press.wav",
+      "duration_ms": 103.75,
+      "sha256": "e6a0db77173cf1fbaff559c97ced94e1406eba24677053f813c9a5c0c85684f1",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Backspace",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Backspace_release.wav",
+      "duration_ms": 106.0,
+      "sha256": "050af79e6fd71cf68181f97d44f21602bf354e045efebbcb99a09b42e0b37101",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "BracketLeft",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/BracketLeft_press.wav",
+      "duration_ms": 78.9,
+      "sha256": "3f2a85d9d319ff061a4d3f1f42df7eb8baff2f6c5fe36f6687c5f3c81ffc60fb",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "BracketLeft",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/BracketLeft_release.wav",
+      "duration_ms": 82.0,
+      "sha256": "1ab6d423e9ccb740057cb559fc3a68eea7c8fae802f3da5deccac4179956e193",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "BracketRight",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/BracketRight_press.wav",
+      "duration_ms": 77.71,
+      "sha256": "1491c75220f607579d71040b1aa0617f30ebcff1c45195072eb0a34af99186df",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "BracketRight",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/BracketRight_release.wav",
+      "duration_ms": 78.98,
+      "sha256": "0af820069850ccec76a66dad826caf00717af6e1f2169fadec55922acc38d934",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "CapsLock",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/CapsLock_press.wav",
+      "duration_ms": 101.38,
+      "sha256": "61fd8fe3a77b196329058511227da47f6a592d2265521ad715245d56856111d9",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "CapsLock",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/CapsLock_release.wav",
+      "duration_ms": 102.77,
+      "sha256": "2ce03c364691740e79b001728e0553235356a66a34bf3cb70de656cc5eb6b29f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Comma",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Comma_press.wav",
+      "duration_ms": 91.04,
+      "sha256": "946156398c36de814396cf54b8deb62083dd7cf9282684bf084d719e8d766ebb",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Comma",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Comma_release.wav",
+      "duration_ms": 93.0,
+      "sha256": "855d3fddf8459396b935fd1ba8f2be07783c330c9e23b920659f2695f7a50399",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ContextMenu",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/ContextMenu_press.wav",
+      "duration_ms": 93.17,
+      "sha256": "650b0c153bbb69494a8a74052d0139ccdea4eb203893bdeffc77ce3107154d17",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ContextMenu",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/ContextMenu_release.wav",
+      "duration_ms": 93.92,
+      "sha256": "bdb9487f7da209ccfb4d6b30a8c9b5790f72bff45de8412b7912cce4860d3f5b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ControlLeft",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ControlLeft_press.wav",
+      "duration_ms": 94.62,
+      "sha256": "404b30991be930e8f65d54743769a96da3d63efa314cd107de111fb9f7861a7b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ControlLeft",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ControlLeft_release.wav",
+      "duration_ms": 94.83,
+      "sha256": "0f41e467410a1ede6ebb3c3fbf9b7d49e9cbeeb2c96a3c39d12c6fa474f14854",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ControlRight",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ControlRight_press.wav",
+      "duration_ms": 93.17,
+      "sha256": "650b0c153bbb69494a8a74052d0139ccdea4eb203893bdeffc77ce3107154d17",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ControlRight",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ControlRight_release.wav",
+      "duration_ms": 93.92,
+      "sha256": "bdb9487f7da209ccfb4d6b30a8c9b5790f72bff45de8412b7912cce4860d3f5b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Delete",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/Delete_press.wav",
+      "duration_ms": 87.77,
+      "sha256": "703cd81796d07520acfe7921b57a32d004076ec71d9562b464d63eceb914aaff",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Delete",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/Delete_release.wav",
+      "duration_ms": 89.48,
+      "sha256": "33ce01c4d0470a4eba7edf6d9bd845d25a26b1679515f29e0dedd533ef74f535",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit0",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit0_press.wav",
+      "duration_ms": 84.04,
+      "sha256": "57dd6d6bdf10684b44f3e21d6391673a886f65ef0c0b89ab91d0a6fd62d77447",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit0",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit0_release.wav",
+      "duration_ms": 84.92,
+      "sha256": "89772e22a36a225d00a7b7f1c7b3b5bcc9e98dce204ebfe5c9a4c4e06f57c747",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit1",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit1_press.wav",
+      "duration_ms": 98.17,
+      "sha256": "ce6bfad58a1e86ef5a5b0ca339ccd812751225627a22c6116e52e54d3a0f28ae",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit1",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit1_release.wav",
+      "duration_ms": 99.5,
+      "sha256": "7c5c82774050d58f119a612ae1c0856b2fd3179ce531ecbc04c5e39570e05578",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit2",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit2_press.wav",
+      "duration_ms": 92.52,
+      "sha256": "165313a587cc3d65b419c8e54b5648fabf65bddebd6d2b04dc1d4f38a06b1fe5",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit2",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit2_release.wav",
+      "duration_ms": 92.5,
+      "sha256": "f0ef2b00c3a6671e0a4de2164f2f272afe0f6549b252403bd698b5dd35855292",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit3",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit3_press.wav",
+      "duration_ms": 93.73,
+      "sha256": "86f5365a5d5ccd6f45734f734b798da9cefb9652aef8c38ada81960f03eb2b07",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit3",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit3_release.wav",
+      "duration_ms": 94.5,
+      "sha256": "cb5810ccec14acb2a6181077de926728c8f683a74b94ed08c2af2f6005498685",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit4",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit4_press.wav",
+      "duration_ms": 98.71,
+      "sha256": "e4abc475517c6d1b542f8e76b1a67374a38572ea3e3485613cd33ccfbe255503",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit4",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit4_release.wav",
+      "duration_ms": 99.5,
+      "sha256": "68f0862bd4931c6df0ad3082f05fe02dda2fa6f43d6fed5661540b1465e0054b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit5",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit5_press.wav",
+      "duration_ms": 96.15,
+      "sha256": "9e3a3eff47d62973252bc9b0bbb2499fc63f984a65771c7694c8a76d7f043dae",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit5",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit5_release.wav",
+      "duration_ms": 98.0,
+      "sha256": "4be0927040337202f4be4bd31a7bbed8e00e474cf4218ec15530ea9bd88ad6fc",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit6",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit6_press.wav",
+      "duration_ms": 88.71,
+      "sha256": "aee941d42922895da2647167daf289a2cb23e367d023c2f52badb40cdeaea2d9",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit6",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit6_release.wav",
+      "duration_ms": 89.96,
+      "sha256": "a9eaec62a47573a3aba24da9f0c77ff8c171ad40c93737bbf8af5e7dbd1c4880",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit7",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit7_press.wav",
+      "duration_ms": 91.17,
+      "sha256": "27cd3e0f50a621ab0e3ae6bc4e8831566267164c4e1ef702dcd91ec24f3d9d75",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit7",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit7_release.wav",
+      "duration_ms": 91.85,
+      "sha256": "663ce8dada49189070e1d471e2eba7dbaf4036ca46581bde1f3201b5a1433d04",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit8",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit8_press.wav",
+      "duration_ms": 93.46,
+      "sha256": "5504a511e9b3bdbb774a89930e01121b3ff1bf1b7b48b01d5469a8489867ba61",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit8",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit8_release.wav",
+      "duration_ms": 94.79,
+      "sha256": "62c9fab3e6e4243f54b154cccf70737c34dcfaf6973d96aa5259a2f598739a72",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit9",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit9_press.wav",
+      "duration_ms": 95.5,
+      "sha256": "67472a964e98765725996ff15c3362c23e442eda1d4e5f503421c1ca208d5a48",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Digit9",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Digit9_release.wav",
+      "duration_ms": 97.5,
+      "sha256": "19a06d820dc9c4bbf288695a2f92a50ad9e39862a7847c4d0e8b61379eeb9b21",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "End",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/End_press.wav",
+      "duration_ms": 84.23,
+      "sha256": "3b882377d356dc7738da6471679e89fd91b8f9b379556ea4fa513f58370a8172",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "End",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/End_release.wav",
+      "duration_ms": 86.4,
+      "sha256": "d0eb950031f280f498b904a868c8836eeceaacea17ea773c18e65a6b1c97df58",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Enter",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Enter_press.wav",
+      "duration_ms": 78.25,
+      "sha256": "e03d75e9a5737a7d6867be5046bebbd94eaba2e387cb4922861993c369eb6baa",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Enter",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Enter_release.wav",
+      "duration_ms": 80.5,
+      "sha256": "40327102b9b3a0107063b79eddab092b0d52630dfa5c6e4288320e5efe9f3e1a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Equal",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Equal_press.wav",
+      "duration_ms": 88.06,
+      "sha256": "a7192d568a0ecc4d33636af4e70330367ec07f8960b083cc34d2390e7d831fed",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Equal",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Equal_release.wav",
+      "duration_ms": 90.0,
+      "sha256": "27b25aabafc69ecefb837594694d2e0a2bda3fadb38b617c98aa437d46a0943f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Escape",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Escape_press.wav",
+      "duration_ms": 91.27,
+      "sha256": "00bc74aaaf1792fb833b02fb00c27ac8b217214b54e744a01825f00735214621",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Escape",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Escape_release.wav",
+      "duration_ms": 91.85,
+      "sha256": "809bc478ea2283b67d74d62e1b5a167a9f9348eac15e505098f83f5a368cdae2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F1",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F1_press.wav",
+      "duration_ms": 92.21,
+      "sha256": "499d270b31acc01fddb1a413bb516d950d26b95c3f2033ed732fc47719bd8c53",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F1",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F1_release.wav",
+      "duration_ms": 93.0,
+      "sha256": "f6c5f736e3ed6cf28d563a2b6ef9a5e7292c5535f42f6aa9fdb9af9d7ca4b00c",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F10",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F10_press.wav",
+      "duration_ms": 90.88,
+      "sha256": "7978030fb9c24e7691d38b13cf12c1dd158b6a73c396347afec279677044a2f5",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F10",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F10_release.wav",
+      "duration_ms": 91.5,
+      "sha256": "6d7d3a9e4627512f3d2c7a9e348b6587433d1f94fed478fbab900daca9d118db",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F11",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F11_press.wav",
+      "duration_ms": 89.94,
+      "sha256": "33f321f72d198d3e0ac7461eb3a7a435ef8786e2a57e75cce968bd4058e6b8ca",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F11",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F11_release.wav",
+      "duration_ms": 90.0,
+      "sha256": "63e1c5fd9b4b5add098d159e68ed6d6d7b757ec319f5a7120bc9ec9d7a8dabeb",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F12",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F12_press.wav",
+      "duration_ms": 90.42,
+      "sha256": "2e321db58cd2605861ef8d4bd32a9a9b7f5f1efa73d7b405b5f830dbbe60457d",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F12",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F12_release.wav",
+      "duration_ms": 91.0,
+      "sha256": "21b362b42fb7cfbfca8b1ceac1c5fbc50f36d007312bddd1a1706173d5889f19",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F2",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F2_press.wav",
+      "duration_ms": 89.48,
+      "sha256": "d3dbce4e066c19c0adec27a5039ff5b2cffcdb66f69b12035a01ecb91f0a3f12",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F2",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F2_release.wav",
+      "duration_ms": 89.94,
+      "sha256": "278dee92b2569c073f6efd3433a15300fa6fe0200a42f55dd57e3620d0ac0ef3",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F3",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F3_press.wav",
+      "duration_ms": 93.9,
+      "sha256": "faeb46b490c2ffaa1754d4c5bec3e94b0c980945628b9e4c2865d0cb9a51076b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F3",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F3_release.wav",
+      "duration_ms": 94.5,
+      "sha256": "85ff23d66c0a75748580d2993c1742dbd626c6235703c8e2b5300b713af9b987",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F4",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F4_press.wav",
+      "duration_ms": 110.62,
+      "sha256": "7aa17119fd33605f7f855195e8073578a03021fe03175672d0dd0c2376c57b02",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F4",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F4_release.wav",
+      "duration_ms": 111.44,
+      "sha256": "5f22af1973dda5c006c3ccb80083fbe3d2b48409d5fb268eb3d8ea0730d8adba",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F5",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F5_press.wav",
+      "duration_ms": 96.04,
+      "sha256": "50f24b2c77bae16ccf439c8dab981148939ad1f007ac65e6d6ffd9a53f621bf5",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F5",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F5_release.wav",
+      "duration_ms": 96.5,
+      "sha256": "399336e058f45afe7a43536a16af09520b1104aa9bd936290fa6076463be7bcf",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F6",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F6_press.wav",
+      "duration_ms": 105.88,
+      "sha256": "2ec9b0978871c4a50963ea162302d328e5c5757715581970a4e27463225cd629",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F6",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F6_release.wav",
+      "duration_ms": 105.98,
+      "sha256": "7376fe8b4e4c4bbba3a72904b2c9d58d5af94766afae7f79926b91142ee2ff11",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F7",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F7_press.wav",
+      "duration_ms": 91.96,
+      "sha256": "db8c93c7eb24ea2aa58091fba76a9e6beb740978c1ac2bb95b7cf2a61589ce3e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F7",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F7_release.wav",
+      "duration_ms": 93.96,
+      "sha256": "4562708d14697807ff2f91790553a6b553e46c1824dd66c865da74d3368a721e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F8",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F8_press.wav",
+      "duration_ms": 96.52,
+      "sha256": "c2c601dc865778d96fbe62e69f342c4d9c4758c0258e119a41f9d4b23ce7a8dd",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F8",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F8_release.wav",
+      "duration_ms": 96.5,
+      "sha256": "f946ed16e3069e80d391f1b18d25a027f21cee46c287ce42238e5cc6fcb1a96d",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F9",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F9_press.wav",
+      "duration_ms": 96.15,
+      "sha256": "c6b9e78fbbf9d3f77672c0e449f412ccbd0c2ee8591e12c57d34e20ed4a9c1e7",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "F9",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/F9_release.wav",
+      "duration_ms": 96.5,
+      "sha256": "e9bf9390a67839dae1ac4a4b53329e79b23f0b6354d2267db73d24227bbec40e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Home",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/Home_press.wav",
+      "duration_ms": 100.35,
+      "sha256": "00517906e0a23c4a772a4e5305eccc3ac2a678cfc34ec21bc65eb4ede0f166de",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Home",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/Home_release.wav",
+      "duration_ms": 44.0,
+      "sha256": "ce6437afe814e29812b94335d8f6a49f476533b0f5cc7ea611e6b256b0c1ca49",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Insert",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/Insert_press.wav",
+      "duration_ms": 88.56,
+      "sha256": "a35e2a106b7d6739b66518f02764464371d1e07bd306fe962b441a0fe8544c6a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Insert",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/Insert_release.wav",
+      "duration_ms": 89.56,
+      "sha256": "0985bf4ce6e1f6edb465502e0f170d6fda5defd9dbac06b9d1e50d33d405af84",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyA",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyA_press.wav",
+      "duration_ms": 95.06,
+      "sha256": "ca81d6a8730d0fdab4287e4809db5e2a92a75f7c75cde9659a989f47e34c4eec",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyA",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyA_release.wav",
+      "duration_ms": 97.98,
+      "sha256": "712f5a4673faeb9d7c577e745e3cd5a353fb19b1ae4e5671967d1118515099a9",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyB",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyB_press.wav",
+      "duration_ms": 95.73,
+      "sha256": "2627eac3f345cf42f39cb617194933bf9a6a8a6c879b8dfba2dc787a4d32c01b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyB",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyB_release.wav",
+      "duration_ms": 97.94,
+      "sha256": "15b09dc310f8af5d030fdb68cfc262d1792eaae9f5b5f31937b76bac328a3388",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyC",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyC_press.wav",
+      "duration_ms": 93.67,
+      "sha256": "b1c105609e3d436293f82aed6571ed639b3fa6c18eb43d5f7a5230d7508e20a9",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyC",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyC_release.wav",
+      "duration_ms": 94.5,
+      "sha256": "bf3a8259b0383649fa386a129a88bc1c3e9f1141b0dfc8ae0ac30fd112ea48a6",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyD",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyD_press.wav",
+      "duration_ms": 95.62,
+      "sha256": "501c9cb821ec437c3336b34c3755f3c9c30e655ef703cbf2c9c3d5f60ca5a599",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyD",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyD_release.wav",
+      "duration_ms": 97.0,
+      "sha256": "1ba2201ab2ef513617a7688e7717ae4be0e542f4566bc675635da22c0261bcc2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyE",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyE_press.wav",
+      "duration_ms": 93.08,
+      "sha256": "98909701c9f32795445a4d3e157e2dfbb5f28104585dc2c71995b7c2f940d37e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyE",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyE_release.wav",
+      "duration_ms": 93.48,
+      "sha256": "0ebde4628ae45cc274231c57595ef0734f69f6f657a0d5a45966092d73677006",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyF",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyF_press.wav",
+      "duration_ms": 102.06,
+      "sha256": "d50cd08a511710cae2d0dc1498b37030f6193e68dbdf1b511e622dcca463915e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyF",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyF_release.wav",
+      "duration_ms": 102.88,
+      "sha256": "93e6f3099d6e7e662131a556cc73bff2450da7fd63058334c455fba38b818f15",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyG",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyG_press.wav",
+      "duration_ms": 91.88,
+      "sha256": "bb799856982c4c66d633d404e93a9b6932cad10bf6ab5e8e269776c0fcb776ba",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyG",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyG_release.wav",
+      "duration_ms": 94.0,
+      "sha256": "8bda2385c196f0bdd260672c1e21653024b645833223ea649807736143ddd78d",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyH",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyH_press.wav",
+      "duration_ms": 91.21,
+      "sha256": "6eaa55b0e4b0eb0f141878dd0df79bd66d10c8bfbef9545b5cfe1cbc35bf17fd",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyH",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyH_release.wav",
+      "duration_ms": 92.5,
+      "sha256": "260ff28c2257252b355714093799fbd6d01b148bb9ffcd8f0eb5f14501738096",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyI",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyI_press.wav",
+      "duration_ms": 85.31,
+      "sha256": "5be850631c382a3ba8a34bcc786e260408e9e1e8481d968dc0fd666c32a7edf4",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyI",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyI_release.wav",
+      "duration_ms": 87.0,
+      "sha256": "e36d6731ff1ba7c0011f7dca43d304dc3863fffffec38b4273a47fedc5527b81",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyJ",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyJ_press.wav",
+      "duration_ms": 81.85,
+      "sha256": "cce05d4ecb65b88085b5e7d67355af92b80b91aeef5499c14b54f04f3f608a85",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyJ",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyJ_release.wav",
+      "duration_ms": 84.0,
+      "sha256": "cf45ed18e5bfd3dfd33f02f8aa00fdfc4c9c0552ca1f8342a1c8aa19cd4c1a52",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyK",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyK_press.wav",
+      "duration_ms": 93.88,
+      "sha256": "93aaee92b21fe3c94ab80d6c492ca03fc6496a791bb7b4d5de23d079f2b1c55a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyK",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyK_release.wav",
+      "duration_ms": 95.0,
+      "sha256": "841d898bf859c735060dccf9d1e6e64b7cb4b5ddcf3e78d21bc6028db00d1766",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyL",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyL_press.wav",
+      "duration_ms": 87.83,
+      "sha256": "e3eca583b388ccb587cf63a8f97d96aa4babf713326d6a9b5592d65262fd7978",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyL",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyL_release.wav",
+      "duration_ms": 90.0,
+      "sha256": "177f36c12956d8d2784a9f935772e573cc4c8b94cd893c150c0a910ae6f1868e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyM",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyM_press.wav",
+      "duration_ms": 86.12,
+      "sha256": "8f320eea29de366151ef3b197e428382470fbdded9e70423c5bf4e5592b3d46d",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyM",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyM_release.wav",
+      "duration_ms": 87.33,
+      "sha256": "2eecddb792c4c18a6a56293358d653d3699e94f9c1b5c27459bfa4c9ad0e09c7",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyN",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyN_press.wav",
+      "duration_ms": 81.31,
+      "sha256": "9fed559a24be753af945c98b07965313c3486f4c8c5e41195b897f0147e7c82f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyN",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyN_release.wav",
+      "duration_ms": 84.5,
+      "sha256": "a57e90aa718b1166b1a29b1e7695a91387d8122f40a6680129989ebbba2af922",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyO",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyO_press.wav",
+      "duration_ms": 83.62,
+      "sha256": "5c4a7d2ae9db9e824323e047bc3b4c7fbd8830545f5bafcbd10d72f2515aa62f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyO",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyO_release.wav",
+      "duration_ms": 85.0,
+      "sha256": "c885f576214461f117bc0146e0ec62a6eeba7ff5a1cb56e40099b04ffb975044",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyP",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyP_press.wav",
+      "duration_ms": 77.9,
+      "sha256": "60c6a921d913a38e6192500eb600ead12b7bd0799002fe5c890c8178a3ecd639",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyP",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyP_release.wav",
+      "duration_ms": 79.0,
+      "sha256": "b8c02e59bd19925596721ef469990ae36e9b21494cf303ea5d84e5c0db8daff2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyQ",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyQ_press.wav",
+      "duration_ms": 98.79,
+      "sha256": "37bfcaa5569bcd24d553b26bbc8a8f12306f8572316bd5742aa3a1ec63eae9b3",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyQ",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyQ_release.wav",
+      "duration_ms": 99.17,
+      "sha256": "781f175820cbeccd37c82083c777bc86b65ce9f87bdc7d0ca9fce73dcecb61c1",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyR",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyR_press.wav",
+      "duration_ms": 88.75,
+      "sha256": "bf50ea0839924ec667f2e220d2a69c650858c2e0c5247c38a73fe1d473ccba80",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyR",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyR_release.wav",
+      "duration_ms": 92.0,
+      "sha256": "7e317c6a9e35775ae7e877cf1d93f0616e855d5772be251aca69d593a12b6ca0",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyS",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyS_press.wav",
+      "duration_ms": 98.77,
+      "sha256": "129cdecc1a3bbb4098cf698ed746a0aa9369285cebec05605e538ac8bd14cf65",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyS",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyS_release.wav",
+      "duration_ms": 100.98,
+      "sha256": "35e3e1c8685d9bb2e94e262c97b0ef785e144a365ee2db1bb7ee6f2ea833ef45",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyT",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyT_press.wav",
+      "duration_ms": 86.81,
+      "sha256": "5df9116dcdbf01f01ff1247f0ab8b98315448f690e6b646f861b539fbc578bd7",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyT",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyT_release.wav",
+      "duration_ms": 87.98,
+      "sha256": "7b30df633f0acf4a01f4b9d6e2990f56dcd0a6b708462fb3e96e2fe0201df564",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyU",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyU_press.wav",
+      "duration_ms": 90.33,
+      "sha256": "8683042811fbf538a54ec784e33d5eb024659aa3cf7a5380b9646c6ac1d15fac",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyU",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyU_release.wav",
+      "duration_ms": 92.96,
+      "sha256": "f42365289fe9beb9d2970930ea2bedcfec8728290be3a56afa3be2b306596cd6",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyV",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyV_press.wav",
+      "duration_ms": 93.77,
+      "sha256": "b2a9e00519b6b174416913a9a124130d48fb527fec077e9f5d166f57a1113f48",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyV",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyV_release.wav",
+      "duration_ms": 95.5,
+      "sha256": "c384b871bcd5097e98d33be64f4ff7f2906ec90aa4be631adfccb95a6eb06421",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyW",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyW_press.wav",
+      "duration_ms": 83.85,
+      "sha256": "d8b3f98dd17ae23e480bdc0bd4a8afc126379ae489878cea5862a972427ba0f4",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyW",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyW_release.wav",
+      "duration_ms": 86.0,
+      "sha256": "c9b4f0448828299e735f5427b5951438293e6b58333ccc1df1cb8c45f5685ebd",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyX",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyX_press.wav",
+      "duration_ms": 87.02,
+      "sha256": "f90c603bf10b476d6d0ab4f7e430d01b7e9b5c5db6dd1e4e359e3a5e958a8a9b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyX",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyX_release.wav",
+      "duration_ms": 88.42,
+      "sha256": "93ab1d33ffb4a0d35518866b7c0abe029eac7e4817d225ec8ddb84d31b1a1955",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyY",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyY_press.wav",
+      "duration_ms": 93.06,
+      "sha256": "69709555fbc69f43f5668d18b48ed9e0cf0108494ecfd7622a9071f2277190f4",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyY",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyY_release.wav",
+      "duration_ms": 93.92,
+      "sha256": "d33558e184b45b6152b3132147b4cdb73ce62dbd63aaf3a51042649ed4bb40ad",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyZ",
+      "action": "press",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyZ_press.wav",
+      "duration_ms": 85.81,
+      "sha256": "7bd75cc5c3f84d932f2b57a097eb9c98fc6ef29829a0311e39ed7f06e4e1021f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "KeyZ",
+      "action": "release",
+      "category": "letters",
+      "relative_path": "assets/keyboard/letters/KeyZ_release.wav",
+      "duration_ms": 87.5,
+      "sha256": "bcda4e95b931396ed0fa399622489497b28d23fbfdd63a58533acaf4b3884afb",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "MetaLeft",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/MetaLeft_press.wav",
+      "duration_ms": 100.73,
+      "sha256": "626ff0b9317690580ac54d57f601d32c8657b454bbfa0a2b045afdc44a52a7b6",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "MetaLeft",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/MetaLeft_release.wav",
+      "duration_ms": 101.83,
+      "sha256": "29153851fbc78f61e646a23cefa1ca42b4ed4d559a50673a8fbe6a4fc3789206",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "MetaRight",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/MetaRight_press.wav",
+      "duration_ms": 90.62,
+      "sha256": "fd99076ab178d25302114828d328b26e4c136f516455e69aee8edef781e8cd5e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "MetaRight",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/MetaRight_release.wav",
+      "duration_ms": 91.77,
+      "sha256": "cd58486fb252fc2231faf63144fc526709b991f5c7dd2ab45b35222c5edc9006",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Minus",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Minus_press.wav",
+      "duration_ms": 91.69,
+      "sha256": "7b291ef1fbdac2fd717182da8d9b9b643daab9c70028904cedc99193e294f28d",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Minus",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Minus_release.wav",
+      "duration_ms": 92.85,
+      "sha256": "05580622c7a54ed7ad3b86b0547b524405d0b4ba4660661ea5ebfb3ce3eb1c9a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumLock",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/NumLock_press.wav",
+      "duration_ms": 82.29,
+      "sha256": "af481d7cdd657b2750d9301284ca8502431ed9b28e236b89cc02c799aae49afc",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumLock",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/NumLock_release.wav",
+      "duration_ms": 83.5,
+      "sha256": "54c7292569e41885096eeb99e06e0f14bd3f1e884ce4798428ffb6c020f8b0ff",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad0",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad0_press.wav",
+      "duration_ms": 89.77,
+      "sha256": "92b166a513a050135a737586225c724aa8471009aeec50355e69981a033d71d2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad0",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad0_release.wav",
+      "duration_ms": 89.62,
+      "sha256": "589a6d477c380382aa7e44b2bed452cc7f421cb6f62a42d228f50ab282f27483",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad1",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad1_press.wav",
+      "duration_ms": 82.52,
+      "sha256": "b45c196457cc8d8febaafbfb5c99673f9e70f063f0aa6f417541f89a03c1a9a2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad1",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad1_release.wav",
+      "duration_ms": 84.25,
+      "sha256": "19aad43d779463d7fee20a3a6ef016d218cabcd1870abad9d0e488ef23717a94",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad2",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad2_press.wav",
+      "duration_ms": 86.35,
+      "sha256": "2600d72020ca976ab9d6e3edcd1d041abd9e9ec1ec5464bc81743b4f9c77eb6e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad2",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad2_release.wav",
+      "duration_ms": 89.33,
+      "sha256": "3e6dc241e1973909beccda608229897c44b94331ca9f833a9c94a79dc0ee9d81",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad3",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad3_press.wav",
+      "duration_ms": 89.69,
+      "sha256": "08f7825e1da6f99fc179c5524f889fc348ca7aea50a75fc5b7c246b5ed61aa8c",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad3",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad3_release.wav",
+      "duration_ms": 91.52,
+      "sha256": "250e4dc89e0bc390adf00c615ca047810404569834271dc48defc868bed5a7b9",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad4",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad4_press.wav",
+      "duration_ms": 87.77,
+      "sha256": "703cd81796d07520acfe7921b57a32d004076ec71d9562b464d63eceb914aaff",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad4",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad4_release.wav",
+      "duration_ms": 89.48,
+      "sha256": "33ce01c4d0470a4eba7edf6d9bd845d25a26b1679515f29e0dedd533ef74f535",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad5",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad5_press.wav",
+      "duration_ms": 84.23,
+      "sha256": "3b882377d356dc7738da6471679e89fd91b8f9b379556ea4fa513f58370a8172",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad5",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad5_release.wav",
+      "duration_ms": 86.4,
+      "sha256": "d0eb950031f280f498b904a868c8836eeceaacea17ea773c18e65a6b1c97df58",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad6",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad6_press.wav",
+      "duration_ms": 76.48,
+      "sha256": "e95af064c1c21afa62b7bfb05117350a342ab8a03c1976d2d07ec240eedab65f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad6",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad6_release.wav",
+      "duration_ms": 79.0,
+      "sha256": "ec787a752c1714e71576d4fd96ffebc2c0f47a3460ef9a2cdcb8e28eb96f5cca",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad7",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad7_press.wav",
+      "duration_ms": 88.56,
+      "sha256": "a35e2a106b7d6739b66518f02764464371d1e07bd306fe962b441a0fe8544c6a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad7",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad7_release.wav",
+      "duration_ms": 89.56,
+      "sha256": "0985bf4ce6e1f6edb465502e0f170d6fda5defd9dbac06b9d1e50d33d405af84",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad8",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad8_press.wav",
+      "duration_ms": 100.35,
+      "sha256": "00517906e0a23c4a772a4e5305eccc3ac2a678cfc34ec21bc65eb4ede0f166de",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad8",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad8_release.wav",
+      "duration_ms": 44.0,
+      "sha256": "ce6437afe814e29812b94335d8f6a49f476533b0f5cc7ea611e6b256b0c1ca49",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad9",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad9_press.wav",
+      "duration_ms": 77.48,
+      "sha256": "35da4d3d99cd7a93f6c3664f3b4eed200635d28928b903d999d0ca901d4ae704",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Numpad9",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/Numpad9_release.wav",
+      "duration_ms": 78.48,
+      "sha256": "1fb80e823ee6ca7c2d1d3a6a8114dd31f805349af6d1373ee73e639e1274b5e2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadAdd",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadAdd_press.wav",
+      "duration_ms": 103.75,
+      "sha256": "e6a0db77173cf1fbaff559c97ced94e1406eba24677053f813c9a5c0c85684f1",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadAdd",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadAdd_release.wav",
+      "duration_ms": 106.0,
+      "sha256": "050af79e6fd71cf68181f97d44f21602bf354e045efebbcb99a09b42e0b37101",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadDecimal",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadDecimal_press.wav",
+      "duration_ms": 77.81,
+      "sha256": "9fb069043116f844a5661dce4054234067dde0d11a2923befe77be0c72d20190",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadDecimal",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadDecimal_release.wav",
+      "duration_ms": 79.52,
+      "sha256": "1b68307301eb86fce12123ec3a55bad9aefab70128f38da7bef2aa56adeaff6f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadDivide",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadDivide_press.wav",
+      "duration_ms": 91.35,
+      "sha256": "6864fc7c82bc704514566f937b3ebeb9948234542242df30c8b74d53a16864f8",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadDivide",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadDivide_release.wav",
+      "duration_ms": 91.38,
+      "sha256": "46e6bfdba3d9a1cf0dc67a7e8f8a6491439ed72bc401d3ff4d5b6058cecb8afe",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadEnter",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadEnter_press.wav",
+      "duration_ms": 78.25,
+      "sha256": "e03d75e9a5737a7d6867be5046bebbd94eaba2e387cb4922861993c369eb6baa",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadEnter",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadEnter_release.wav",
+      "duration_ms": 80.5,
+      "sha256": "40327102b9b3a0107063b79eddab092b0d52630dfa5c6e4288320e5efe9f3e1a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadMultiply",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadMultiply_press.wav",
+      "duration_ms": 96.31,
+      "sha256": "a79e291f5926d0ca6692491acb0a583121f2bb5de711ba6b351448007e8c1125",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadMultiply",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadMultiply_release.wav",
+      "duration_ms": 95.92,
+      "sha256": "7820946d8ccae380b3ddd1f7a6fc68a15e43c6c91ef368cd4749bf1af6022982",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadSubtract",
+      "action": "press",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadSubtract_press.wav",
+      "duration_ms": 91.69,
+      "sha256": "7b291ef1fbdac2fd717182da8d9b9b643daab9c70028904cedc99193e294f28d",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "NumpadSubtract",
+      "action": "release",
+      "category": "numbers",
+      "relative_path": "assets/keyboard/numbers/NumpadSubtract_release.wav",
+      "duration_ms": 92.85,
+      "sha256": "05580622c7a54ed7ad3b86b0547b524405d0b4ba4660661ea5ebfb3ce3eb1c9a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "PageDown",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/PageDown_press.wav",
+      "duration_ms": 76.48,
+      "sha256": "e95af064c1c21afa62b7bfb05117350a342ab8a03c1976d2d07ec240eedab65f",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "PageDown",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/PageDown_release.wav",
+      "duration_ms": 79.0,
+      "sha256": "ec787a752c1714e71576d4fd96ffebc2c0f47a3460ef9a2cdcb8e28eb96f5cca",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "PageUp",
+      "action": "press",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/PageUp_press.wav",
+      "duration_ms": 77.48,
+      "sha256": "35da4d3d99cd7a93f6c3664f3b4eed200635d28928b903d999d0ca901d4ae704",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "PageUp",
+      "action": "release",
+      "category": "navigation",
+      "relative_path": "assets/keyboard/navigation/PageUp_release.wav",
+      "duration_ms": 78.48,
+      "sha256": "1fb80e823ee6ca7c2d1d3a6a8114dd31f805349af6d1373ee73e639e1274b5e2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Pause",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Pause_press.wav",
+      "duration_ms": 96.31,
+      "sha256": "a79e291f5926d0ca6692491acb0a583121f2bb5de711ba6b351448007e8c1125",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Pause",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Pause_release.wav",
+      "duration_ms": 95.92,
+      "sha256": "7820946d8ccae380b3ddd1f7a6fc68a15e43c6c91ef368cd4749bf1af6022982",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Period",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Period_press.wav",
+      "duration_ms": 83.21,
+      "sha256": "c8ceeeafa566656c1b8763039bd708840a0c054c4ae029a0b0b7b71e8b109443",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Period",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Period_release.wav",
+      "duration_ms": 86.0,
+      "sha256": "de6ec2214dfeda70f8aafb149654371e87e52f37632be0e3923dddeba4817449",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "PrintScreen",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/PrintScreen_press.wav",
+      "duration_ms": 82.29,
+      "sha256": "af481d7cdd657b2750d9301284ca8502431ed9b28e236b89cc02c799aae49afc",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "PrintScreen",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/PrintScreen_release.wav",
+      "duration_ms": 83.5,
+      "sha256": "54c7292569e41885096eeb99e06e0f14bd3f1e884ce4798428ffb6c020f8b0ff",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Quote",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Quote_press.wav",
+      "duration_ms": 87.21,
+      "sha256": "670bc38267335362a90eb2a5c01d553fcdddc8985a668165c4ea66cf8c2bebbc",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Quote",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Quote_release.wav",
+      "duration_ms": 87.58,
+      "sha256": "7e1e3d8d0800807242193678cf2045fe8ca8d03ac3463fab846cc4131db61068",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ScrollLock",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/ScrollLock_press.wav",
+      "duration_ms": 91.35,
+      "sha256": "6864fc7c82bc704514566f937b3ebeb9948234542242df30c8b74d53a16864f8",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ScrollLock",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/ScrollLock_release.wav",
+      "duration_ms": 91.38,
+      "sha256": "46e6bfdba3d9a1cf0dc67a7e8f8a6491439ed72bc401d3ff4d5b6058cecb8afe",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Semicolon",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Semicolon_press.wav",
+      "duration_ms": 89.71,
+      "sha256": "4d081c3dae644bebc58aaa68609edd28a89fe4d5ca48fe502504087f1810559a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Semicolon",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Semicolon_release.wav",
+      "duration_ms": 91.48,
+      "sha256": "f9376bc00c5298e3fb1843cfb6d999e2caa4fa6c0d07a09189d910c3d735a41e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ShiftLeft",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ShiftLeft_press.wav",
+      "duration_ms": 111.62,
+      "sha256": "3d575521bd5a0eddef34011dacf72c86269eb0f48c3385b513519718d4a3ccb7",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ShiftLeft",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ShiftLeft_release.wav",
+      "duration_ms": 112.96,
+      "sha256": "fdeeb5a1e9852799a50c256bd82073294d5b73659d25fbca9184e95cfb21e5df",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ShiftRight",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ShiftRight_press.wav",
+      "duration_ms": 89.77,
+      "sha256": "92b166a513a050135a737586225c724aa8471009aeec50355e69981a033d71d2",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "ShiftRight",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/ShiftRight_release.wav",
+      "duration_ms": 89.62,
+      "sha256": "589a6d477c380382aa7e44b2bed452cc7f421cb6f62a42d228f50ab282f27483",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Slash",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Slash_press.wav",
+      "duration_ms": 86.44,
+      "sha256": "a701c88f828c80027d66d06999746a4cf8c27fe7358614d6207fe034aca185e6",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Slash",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Slash_release.wav",
+      "duration_ms": 88.96,
+      "sha256": "a1aaefb7f8b883785c7c362b738ad5a51f18930deb4e44002463cb8498f4efa4",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Space",
+      "action": "press",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Space_press.wav",
+      "duration_ms": 116.6,
+      "sha256": "555a574e67e1ff2df63863925d9ec133a3e89b2c8f9379e06e55cbe64b01580c",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Space",
+      "action": "release",
+      "category": "special",
+      "relative_path": "assets/keyboard/special/Space_release.wav",
+      "duration_ms": 119.98,
+      "sha256": "61bbec5e92e5a33e021feee1516113e84cdc571a296af77208881c78ac2f419a",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Tab",
+      "action": "press",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/Tab_press.wav",
+      "duration_ms": 88.08,
+      "sha256": "23dca05dd8c7b2b455ce2a555e49b01438d0621371d335d0d5234387cfaf8f3e",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "Tab",
+      "action": "release",
+      "category": "modifiers",
+      "relative_path": "assets/keyboard/modifiers/Tab_release.wav",
+      "duration_ms": 89.52,
+      "sha256": "cef0f7c7747bfdf77095d5e850cba746b6d0233a43d50931a2923d1536d0396b",
+      "license": "MIT",
+      "source": "Mechvibes Cherry MX Blue Acoustic Sprite (DSP Onset Trimmed)"
+    },
+    {
+      "key_code": "MouseLeft",
+      "action": "press",
+      "category": "mouse",
+      "relative_path": "assets/mouse/MouseLeft_press.wav",
+      "duration_ms": 299.92,
+      "sha256": "4eed1dc6fd8d6d3039ee2793294240af8b8b0e6955958c39f91f9d6f77cf1d69",
+      "license": "MIT",
+      "source": "Mechvibes Ping Mouse Acoustic Recording"
+    },
+    {
+      "key_code": "MouseRight",
+      "action": "press",
+      "category": "mouse",
+      "relative_path": "assets/mouse/MouseRight_press.wav",
+      "duration_ms": 299.92,
+      "sha256": "4eed1dc6fd8d6d3039ee2793294240af8b8b0e6955958c39f91f9d6f77cf1d69",
+      "license": "MIT",
+      "source": "Mechvibes Ping Mouse Acoustic Recording"
+    },
+    {
+      "key_code": "MouseMiddle",
+      "action": "press",
+      "category": "mouse",
+      "relative_path": "assets/mouse/MouseMiddle_press.wav",
+      "duration_ms": 299.92,
+      "sha256": "4eed1dc6fd8d6d3039ee2793294240af8b8b0e6955958c39f91f9d6f77cf1d69",
+      "license": "MIT",
+      "source": "Mechvibes Ping Mouse Acoustic Recording"
+    }
+  ]
+}

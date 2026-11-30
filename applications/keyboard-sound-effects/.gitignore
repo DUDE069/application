@@ -1,0 +1,18 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+assets/app.res
+
+# Build distribution outputs
+/dist/
+*.exe
+
+# Logs and temporary files
+logs/*.log
+*.tmp
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
