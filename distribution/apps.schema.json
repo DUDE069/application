@@ -26,6 +26,7 @@
           "startup_key": { "type": "string" },
           "size": { "type": "string" },
           "min_os": { "type": "string" },
+          "sha256": { "type": "string" },
           "download_url": { "type": "string" },
           "installer_url": { "type": "string" },
           "icon": { "type": "string" },

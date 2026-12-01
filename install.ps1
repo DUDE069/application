@@ -1,9 +1,9 @@
 # ==============================================================================
-# DUDE Windows Utilities - Automated Universal Installer
+# DUDE Windows Utilities - Automated Universal Installer & Updater
 # Repository: https://github.com/DUDE069/application
 # Usage:
 #   powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/DUDE069/application/main/install.ps1 | iex"
-#   Or locally: .\install.ps1 [-App "all"|"activity-notch"|"quick-notes"|"keyboard-sound-effects"]
+#   Or locally: .\install.ps1 [-App "all"|"activity-notch"|"quick-notes"|"keyboard-sound-effects"] [-Force]
 # ==============================================================================
 
 [CmdletBinding()]
@@ -11,6 +11,10 @@ param(
     [string]$App = "all",
     [switch]$EnableStartup = $false,
     [switch]$Silent = $false,
+    [switch]$Force = $false,
+    [switch]$CheckOnly = $false,
+    [switch]$SkipShortcuts = $false,
+    [switch]$RemoteOnly = $false,
     [string]$CustomInstallDir = ""
 )
 
@@ -33,14 +37,14 @@ $DefaultInstallRoot = if ($CustomInstallDir) { $CustomInstallDir } else {
 }
 $DesktopFolder = Join-Path ([Environment]::GetFolderPath("Desktop")) "DUDE Applications"
 $StartMenuFolder = Join-Path ([Environment]::GetFolderPath("Programs")) "DUDE Utilities"
-$CatalogUrl = "https://raw.githubusercontent.com/DUDE069/application/main/distribution/apps.json"
-$LocalCatalogPath = Join-Path $PSScriptRoot "distribution\apps.json"
+$CatalogUrl = "https://raw.githubusercontent.com/DUDE069/application/main/distribution/apps.json?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())"
+$LocalCatalogPath = if ($PSScriptRoot) { Join-Path $PSScriptRoot "distribution\apps.json" } else { "" }
 
 # Step 1: Load Catalog Configuration
 Write-Host " [*] Fetching application catalog..." -ForegroundColor Gray
 $Catalog = $null
 
-if (Test-Path $LocalCatalogPath) {
+if ($LocalCatalogPath -and (Test-Path $LocalCatalogPath)) {
     try {
         $Catalog = Get-Content $LocalCatalogPath -Raw | ConvertFrom-Json
         Write-Host " [+] Loaded catalog from local repository." -ForegroundColor Green
@@ -52,9 +56,11 @@ if (Test-Path $LocalCatalogPath) {
 if (-not $Catalog) {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $json = (New-Object Net.WebClient).DownloadString($CatalogUrl)
+        $wc = New-Object Net.WebClient
+        $wc.Headers.Add("Cache-Control", "no-cache")
+        $json = $wc.DownloadString($CatalogUrl)
         $Catalog = $json | ConvertFrom-Json
-        Write-Host " [+] Loaded catalog from GitHub repository." -ForegroundColor Green
+        Write-Host " [+] Loaded latest catalog from GitHub repository." -ForegroundColor Green
     } catch {
         Write-Error "Failed to download app catalog from GitHub. Please check your internet connection."
         return
@@ -69,7 +75,7 @@ if (-not $PublishedApps -or $PublishedApps.Count -eq 0) {
     return
 }
 
-# Determine which apps to install
+# Determine which apps to install/update
 $Targets = @()
 if ($App -eq "all") {
     $Targets = $PublishedApps
@@ -87,10 +93,37 @@ if ($App -eq "all") {
     }
 }
 
+# Load installed version state
+$VersionsFile = Join-Path $DefaultInstallRoot "installed_versions.json"
+$InstalledVersions = @{}
+if (Test-Path $VersionsFile) {
+    try {
+        $loaded = Get-Content $VersionsFile -Raw | ConvertFrom-Json
+        foreach ($p in $loaded.PSObject.Properties) {
+            $InstalledVersions[$p.Name] = $p.Value
+        }
+    } catch {}
+}
+
+if ($CheckOnly) {
+    Write-Host " [*] Checking installed versions against GitHub catalog..." -ForegroundColor Cyan
+    foreach ($item in $Targets) {
+        $curVer = if ($InstalledVersions.ContainsKey($item.id)) { $InstalledVersions[$item.id] } else { "Not tracked" }
+        $AppInstallDir = Join-Path $DefaultInstallRoot $item.id
+        $TargetExePath = Join-Path $AppInstallDir $item.executable
+        if (-not (Test-Path $TargetExePath)) { $curVer = "Not installed" }
+        $status = if ($curVer -eq $item.version) { "Up to date (v$($item.version))" } else { "Update available: $curVer -> v$($item.version)" }
+        Write-Host "  - $($item.name): $status" -ForegroundColor White
+    }
+    return
+}
+
 Write-Host " [*] Target Installation Directory: $DefaultInstallRoot" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $DefaultInstallRoot | Out-Null
-New-Item -ItemType Directory -Force -Path $DesktopFolder | Out-Null
-New-Item -ItemType Directory -Force -Path $StartMenuFolder | Out-Null
+if (-not $SkipShortcuts) {
+    New-Item -ItemType Directory -Force -Path $DesktopFolder | Out-Null
+    New-Item -ItemType Directory -Force -Path $StartMenuFolder | Out-Null
+}
 
 # Save local copy of catalog for offline management / updater
 $Catalog | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $DefaultInstallRoot "apps.json") -Encoding UTF8
@@ -98,7 +131,6 @@ $Catalog | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $DefaultInstallRoot
 # WScript Shell for creating .lnk shortcuts
 $WshShell = New-Object -ComObject WScript.Shell
 
-# Helper function to create shortcuts
 function New-AppShortcut {
     param(
         [string]$ShortcutPath,
@@ -117,46 +149,112 @@ function New-AppShortcut {
     $sc.Save()
 }
 
-# Step 2: Install Target Applications
-foreach ($item in $Targets) {
-    Write-Host "`n------------------------------------------------------------" -ForegroundColor DarkGray
-    Write-Host " Installing: $($item.name) (v$($item.version))" -ForegroundColor Yellow
-    Write-Host " Category:   $($item.category)" -ForegroundColor Gray
-    Write-Host " Details:    $($item.tagline)" -ForegroundColor Gray
+function Stop-RunningApp {
+    param([string]$ExecutableName)
+    $procName = [System.IO.Path]::GetFileNameWithoutExtension($ExecutableName)
+    $running = Get-Process -Name $procName -ErrorAction SilentlyContinue
+    if ($running) {
+        Write-Host " [*] Stopping running instance of $procName before updating..." -ForegroundColor Yellow
+        $running | ForEach-Object {
+            try {
+                if (-not $_.CloseMainWindow()) {
+                    $_.Kill()
+                } else {
+                    if (-not $_.WaitForExit(1500)) { $_.Kill() }
+                }
+            } catch {
+                try { $_.Kill() } catch {}
+            }
+        }
+        Start-Sleep -Milliseconds 350
+        return $true
+    }
+    return $false
+}
 
+function Expand-PackagePreservingConfig {
+    param(
+        [string]$ZipPath,
+        [string]$DestinationDir
+    )
+    $preserved = @{}
+    $preserveRelativePaths = @(
+        "config\audio-settings.json",
+        "config\key-mappings.json"
+    )
+    foreach ($rel in $preserveRelativePaths) {
+        $full = Join-Path $DestinationDir $rel
+        if (Test-Path $full) {
+            $preserved[$rel] = [System.IO.File]::ReadAllBytes($full)
+        }
+    }
+
+    Expand-Archive -Path $ZipPath -DestinationPath $DestinationDir -Force
+
+    foreach ($rel in $preserved.Keys) {
+        $full = Join-Path $DestinationDir $rel
+        $parent = Split-Path $full -Parent
+        if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
+        [System.IO.File]::WriteAllBytes($full, $preserved[$rel])
+    }
+}
+
+# Step 2: Install or Update Target Applications
+foreach ($item in $Targets) {
     $AppInstallDir = Join-Path $DefaultInstallRoot $item.id
     New-Item -ItemType Directory -Force -Path $AppInstallDir | Out-Null
     $TargetExePath = Join-Path $AppInstallDir $item.executable
 
-    # Check for local developer workspace sources first (Owner support!)
-    $LocalFound = $false
-    $CandidateLocalSources = @(
-        "D:\dynamic island",
-        "D:\INSANE-NOTES",
-        "D:\KEY-SOUNDEFFECT",
-        "C:\Users\ariya\.gemini\antigravity\scratch\INSANE"
-    )
+    $currentVer = if ($InstalledVersions.ContainsKey($item.id)) { $InstalledVersions[$item.id] } else { $null }
+    $alreadyExists = Test-Path $TargetExePath
 
-    if ($item.id -eq "activity-notch") {
-        $candidateExe = "D:\dynamic island\INSANE-Notch.exe"
-        if (Test-Path $candidateExe) {
-            Write-Host " [Owner Mode] Copying local verified binary from $candidateExe..." -ForegroundColor Magenta
-            Copy-Item $candidateExe $TargetExePath -Force
-            $LocalFound = $true
-        }
-    } elseif ($item.id -eq "quick-notes") {
-        $candidateExe = "D:\INSANE-NOTES\INSANE-NOTES.exe"
-        if (Test-Path $candidateExe) {
-            Write-Host " [Owner Mode] Copying local verified binary from $candidateExe..." -ForegroundColor Magenta
-            Copy-Item $candidateExe $TargetExePath -Force
-            $LocalFound = $true
-        }
-    } elseif ($item.id -eq "keyboard-sound-effects") {
-        $candidateZip = "D:\KEY-SOUNDEFFECT\dist\KeyboardSoundStudio-v1.0.0-windows-x64.zip"
-        if (Test-Path $candidateZip) {
-            Write-Host " [Owner Mode] Extracting local package from $candidateZip..." -ForegroundColor Magenta
-            Expand-Archive -Path $candidateZip -DestinationPath $AppInstallDir -Force
-            $LocalFound = $true
+    Write-Host "`n------------------------------------------------------------" -ForegroundColor DarkGray
+    if ($alreadyExists -and $currentVer -eq $item.version -and -not $Force) {
+        Write-Host " [OK] $($item.name) is already up to date (v$($item.version))." -ForegroundColor Green
+        continue
+    } elseif ($alreadyExists) {
+        $fromVer = if ($currentVer) { "v$currentVer" } else { "installed version" }
+        Write-Host " Updating: $($item.name) ($fromVer -> v$($item.version))" -ForegroundColor Yellow
+    } else {
+        Write-Host " Installing: $($item.name) (v$($item.version))" -ForegroundColor Yellow
+    }
+    Write-Host " Category:   $($item.category)" -ForegroundColor Gray
+    Write-Host " Details:    $($item.tagline)" -ForegroundColor Gray
+
+    $wasRunning = Stop-RunningApp -ExecutableName $item.executable
+
+    # Check for local developer workspace sources first (Owner support unless -RemoteOnly)
+    $LocalFound = $false
+    if (-not $RemoteOnly) {
+        if ($item.id -eq "activity-notch") {
+            $candidateExe = "D:\dynamic island\INSANE-Notch.exe"
+            if (Test-Path $candidateExe) {
+                Write-Host " [Owner Mode] Copying local verified binary from $candidateExe..." -ForegroundColor Magenta
+                Copy-Item $candidateExe $TargetExePath -Force
+                $LocalFound = $true
+            }
+        } elseif ($item.id -eq "quick-notes") {
+            $candidateExe = "D:\INSANE-NOTES\INSANE-NOTES.exe"
+            if (Test-Path $candidateExe) {
+                Write-Host " [Owner Mode] Copying local verified binary from $candidateExe..." -ForegroundColor Magenta
+                Copy-Item $candidateExe $TargetExePath -Force
+                $LocalFound = $true
+            }
+        } elseif ($item.id -eq "keyboard-sound-effects") {
+            $candidateDir = "D:\KEY-SOUNDEFFECT\dist\KeyboardSoundStudio"
+            $candidateZipVersioned = "D:\KEY-SOUNDEFFECT\dist\KeyboardSoundStudio-v$($item.version)-windows-x64.zip"
+            if (Test-Path $candidateZipVersioned) {
+                Write-Host " [Owner Mode] Extracting local package from $candidateZipVersioned..." -ForegroundColor Magenta
+                Expand-PackagePreservingConfig -ZipPath $candidateZipVersioned -DestinationDir $AppInstallDir
+                $LocalFound = $true
+            } elseif (Test-Path (Join-Path $candidateDir $item.executable)) {
+                Write-Host " [Owner Mode] Syncing local package from $candidateDir..." -ForegroundColor Magenta
+                $tempOwnerZip = Join-Path $env:TEMP "$($item.id)-owner.zip"
+                Compress-Archive -Path "$candidateDir\*" -DestinationPath $tempOwnerZip -Force
+                Expand-PackagePreservingConfig -ZipPath $tempOwnerZip -DestinationDir $AppInstallDir
+                Remove-Item $tempOwnerZip -Force -ErrorAction SilentlyContinue
+                $LocalFound = $true
+            }
         }
     }
 
@@ -164,16 +262,27 @@ foreach ($item in $Targets) {
     if (-not $LocalFound -or -not (Test-Path $TargetExePath)) {
         if ($item.download_url) {
             Write-Host " [*] Downloading release package from: $($item.download_url)..." -ForegroundColor Cyan
-            $tempZip = Join-Path $env:TEMP "$($item.id)-pkg.zip"
+            $tempZip = Join-Path $env:TEMP "$($item.id)-v$($item.version)-pkg.zip"
             try {
+                [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
                 Invoke-WebRequest -Uri $item.download_url -OutFile $tempZip -UseBasicParsing
-                Expand-Archive -Path $tempZip -DestinationPath $AppInstallDir -Force
+
+                # Verify SHA-256 checksum if specified in catalog
+                if ($item.sha256) {
+                    $actualHash = (Get-FileHash $tempZip -Algorithm SHA256).Hash
+                    if ($actualHash -ne $item.sha256) {
+                        Remove-Item $tempZip -Force -ErrorAction SilentlyContinue
+                        throw "SHA-256 verification failed! Expected $($item.sha256), got $actualHash"
+                    }
+                    Write-Host " [+] Verified SHA-256 package integrity." -ForegroundColor Green
+                }
+
+                Expand-PackagePreservingConfig -ZipPath $tempZip -DestinationDir $AppInstallDir
                 Remove-Item $tempZip -Force -ErrorAction SilentlyContinue
-                Write-Host " [+] Extracted release files." -ForegroundColor Green
+                Write-Host " [+] Extracted release files (user settings preserved)." -ForegroundColor Green
             } catch {
-                Write-Warning "Could not download remote asset ($($_.Exception.Message))."
+                Write-Warning "Could not download/verify remote asset ($($_.Exception.Message))."
                 if (-not (Test-Path $TargetExePath)) {
-                    # Create a starter launcher placeholder with instruction
                     $placeholderBat = Join-Path $AppInstallDir "launch.bat"
                     "@echo off`necho Launching $($item.name)...`npause" | Set-Content $placeholderBat
                     Write-Host " [!] Release package pending on GitHub Releases. Created local starter stub." -ForegroundColor Yellow
@@ -182,16 +291,22 @@ foreach ($item in $Targets) {
         }
     }
 
-    # Create Desktop Shortcut
-    $DesktopShortcut = Join-Path $DesktopFolder "$($item.name).lnk"
+    if (Test-Path $TargetExePath) {
+        $InstalledVersions[$item.id] = $item.version
+    }
+
     $ResolvedExe = if (Test-Path $TargetExePath) { $TargetExePath } else { Join-Path $AppInstallDir "launch.bat" }
-    New-AppShortcut -ShortcutPath $DesktopShortcut -TargetPath $ResolvedExe -WorkingDir $AppInstallDir -Description $item.tagline
+    if (-not $SkipShortcuts) {
+        # Create Desktop Shortcut
+        $DesktopShortcut = Join-Path $DesktopFolder "$($item.name).lnk"
+        New-AppShortcut -ShortcutPath $DesktopShortcut -TargetPath $ResolvedExe -WorkingDir $AppInstallDir -Description $item.tagline
 
-    # Create Start Menu Shortcut
-    $StartMenuShortcut = Join-Path $StartMenuFolder "$($item.name).lnk"
-    New-AppShortcut -ShortcutPath $StartMenuShortcut -TargetPath $ResolvedExe -WorkingDir $AppInstallDir -Description $item.tagline
+        # Create Start Menu Shortcut
+        $StartMenuShortcut = Join-Path $StartMenuFolder "$($item.name).lnk"
+        New-AppShortcut -ShortcutPath $StartMenuShortcut -TargetPath $ResolvedExe -WorkingDir $AppInstallDir -Description $item.tagline
 
-    Write-Host " [+] Shortcuts created in Desktop 'DUDE Applications' and Start Menu." -ForegroundColor Green
+        Write-Host " [+] Shortcuts created in Desktop 'DUDE Applications' and Start Menu." -ForegroundColor Green
+    }
 
     # Optional: Configure Startup if requested
     if ($EnableStartup -and $item.supports_startup) {
@@ -199,9 +314,19 @@ foreach ($item in $Targets) {
         Set-ItemProperty -Path $RegKey -Name $item.startup_key -Value "`"$ResolvedExe`""
         Write-Host " [+] Configured automatic sign-in startup." -ForegroundColor Green
     }
+
+    # Relaunch if it was running before the update
+    if ($wasRunning -and (Test-Path $TargetExePath)) {
+        Write-Host " [*] Relaunching updated $($item.name)..." -ForegroundColor Cyan
+        Start-Process -FilePath $TargetExePath -WorkingDirectory $AppInstallDir
+    }
 }
 
+# Persist installed versions map
+$InstalledVersions | ConvertTo-Json -Depth 5 | Set-Content $VersionsFile -Encoding UTF8
+
 # Step 3: Create Suite Hub Launcher & Maintenance Utilities
+if (-not $SkipShortcuts) {
 $HubBat = Join-Path $DesktopFolder "Open DUDE Applications Hub.bat"
 $HubScript = @"
 @echo off
@@ -242,7 +367,8 @@ New-AppShortcut -ShortcutPath (Join-Path $StartMenuFolder "DUDE Applications Hub
 $UpdatePs1 = Join-Path $DefaultInstallRoot "update.ps1"
 $UpdateScript = @"
 Write-Host 'Checking for DUDE Utilities updates from GitHub...' -ForegroundColor Cyan
-powershell -ExecutionPolicy Bypass -Command `"irm https://raw.githubusercontent.com/DUDE069/application/main/install.ps1 | iex`"
+powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/DUDE069/application/main/install.ps1 | iex"
+pause
 "@
 $UpdateScript | Set-Content $UpdatePs1 -Encoding UTF8
 
@@ -274,12 +400,13 @@ pause
 "@
 $UninstallScript | Set-Content $UninstallPs1 -Encoding UTF8
 
-# Create an Uninstall shortcut on Desktop and Start Menu
+# Create an Uninstall shortcut on Start Menu
 $UninstallBat = Join-Path $StartMenuFolder "Uninstall DUDE Utilities.bat"
 "@echo off`npowershell -ExecutionPolicy Bypass -File `"$UninstallPs1`"" | Set-Content $UninstallBat
+}
 
 Write-Host "`n ============================================================" -ForegroundColor Green
-Write-Host "                INSTALLATION COMPLETED!                     " -ForegroundColor Green
+Write-Host "                INSTALLATION / UPDATE COMPLETED!            " -ForegroundColor Green
 Write-Host " ============================================================" -ForegroundColor Green
 Write-Host "  * Desktop Folder:       $DesktopFolder" -ForegroundColor White
 Write-Host "  * Start Menu Folder:    $StartMenuFolder" -ForegroundColor White

@@ -12,7 +12,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
 use crate::audio::wasapi::{enumerate_audio_devices, AudioDiagnostics};
 use crate::diagnostics::monitor::SystemResourceMonitor;
-use crate::state::config::{check_autostart, load_config, save_config, set_autostart, to_wide_null};
+use crate::state::config::{check_autostart, load_config, log_event, save_config, set_autostart, to_wide_null};
 use crate::types::{AppConfig, EngineCommand};
 
 const TBM_GETPOS: u32 = WM_USER;
@@ -32,6 +32,7 @@ const ID_BTN_TEST: isize = 105;
 const ID_CHECK_STARTUP: isize = 107;
 const ID_CHECK_SPATIAL: isize = 108;
 const ID_CHECK_RELEASE: isize = 110;
+const ID_BTN_ELEVATE: isize = 111;
 
 // Theme Colors
 const COLOR_BG: u32 = rgb(17, 19, 24);         // #111318 Deep Slate
@@ -140,6 +141,7 @@ struct UiHandles {
     h_val_key_pos: HWND,
     h_val_ram_cpu: HWND,
     h_val_keys: HWND,
+    h_footer_status: HWND,
     h_logo_icon: HICON,
     is_admin: bool,
 }
@@ -160,6 +162,7 @@ impl UiHandles {
             h_val_key_pos: null_mut(),
             h_val_ram_cpu: null_mut(),
             h_val_keys: null_mut(),
+            h_footer_status: null_mut(),
             h_logo_icon: null_mut(),
             is_admin: false,
         }
@@ -173,6 +176,7 @@ thread_local! {
     static UI_DIAGNOSTICS: RefCell<Option<Arc<AudioDiagnostics>>> = const { RefCell::new(None) };
     static UI_CONFIG: RefCell<Option<AppConfig>> = const { RefCell::new(None) };
     static UI_MONITOR: RefCell<Option<SystemResourceMonitor>> = const { RefCell::new(None) };
+    static UI_DEVICES: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
 }
 
 fn with_cmd_tx<F, R>(f: F) -> Option<R>
@@ -310,7 +314,7 @@ pub fn run_ui_loop(
         );
 
         if hwnd.is_null() {
-            eprintln!("[UI] Failed to create main window");
+            log_event("[UI] Failed to create main window");
             return;
         }
 
@@ -372,12 +376,18 @@ pub fn run_ui_loop(
 unsafe fn create_ui_controls(hwnd: HWND, hinstance: HMODULE, h_logo_icon: HICON, is_admin: bool) {
     let theme = UI_THEME.get();
     let (font_body, font_metric_val, font_metric_lbl) = (theme.font_body, theme.font_metric_val, theme.font_metric_lbl);
-    let (master_vol, sound_en, spatial_en, release_en) = UI_CONFIG.with(|c| {
+    let (master_vol, sound_en, spatial_en, release_en, selected_dev_id) = UI_CONFIG.with(|c| {
         let cfg = c.borrow();
         if let Some(cf) = cfg.as_ref() {
-            (cf.master_volume, cf.sound_enabled, cf.spatial_audio, cf.release_sound)
+            (
+                cf.master_volume,
+                cf.sound_enabled,
+                cf.spatial_audio,
+                cf.release_sound,
+                cf.selected_device_id.clone(),
+            )
         } else {
-            (0.85, true, true, true)
+            (0.85, true, true, true, None)
         }
     });
 
@@ -408,7 +418,7 @@ unsafe fn create_ui_controls(hwnd: HWND, hinstance: HMODULE, h_logo_icon: HICON,
         to_wide_null("BUTTON").as_ptr(),
         toggle_txt.as_ptr(),
         WS_CHILD | WS_VISIBLE | (BS_PUSHBUTTON as u32),
-        360, 28, 175, 36,
+        385, 28, 150, 36,
         hwnd,
         ID_BTN_TOGGLE_SOUND as HMENU,
         hinstance,
@@ -523,19 +533,24 @@ unsafe fn create_ui_controls(hwnd: HWND, hinstance: HMODULE, h_logo_icon: HICON,
     let def_dev = to_wide_null("Windows Default Output Endpoint (Auto)");
     SendMessageW(h_combo_device, CB_ADDSTRING, 0, def_dev.as_ptr() as isize);
     let devices = enumerate_audio_devices();
-    for (_, name) in &devices {
+    let mut selected_idx = 0usize;
+    for (idx, (dev_id, name)) in devices.iter().enumerate() {
         let wide_name = to_wide_null(name);
         SendMessageW(h_combo_device, CB_ADDSTRING, 0, wide_name.as_ptr() as isize);
+        if selected_dev_id.as_deref() == Some(dev_id.as_str()) {
+            selected_idx = idx + 1;
+        }
     }
-    SendMessageW(h_combo_device, CB_SETCURSEL, 0, 0);
+    SendMessageW(h_combo_device, CB_SETCURSEL, selected_idx, 0);
+    UI_DEVICES.with(|d| *d.borrow_mut() = devices);
 
-    let startup_txt = to_wide_null("Start with Windows (Auto-run in system tray)");
+    let startup_txt = to_wide_null("Start with Windows (Tray)");
     let h_check_startup = CreateWindowExW(
         0,
         to_wide_null("BUTTON").as_ptr(),
         startup_txt.as_ptr(),
         WS_CHILD | WS_VISIBLE | (BS_AUTOCHECKBOX as u32),
-        38, 332, 290, 22,
+        38, 332, 185, 24,
         hwnd,
         ID_CHECK_STARTUP as HMENU,
         hinstance,
@@ -545,17 +560,34 @@ unsafe fn create_ui_controls(hwnd: HWND, hinstance: HMODULE, h_logo_icon: HICON,
     let is_autostart = check_autostart();
     SendMessageW(h_check_startup, BM_SETCHECK, if is_autostart { BST_CHECKED } else { BST_UNCHECKED } as usize, 0);
 
-    create_label("Global Mute: Ctrl + Shift + M", 345, 333, 190, 20, font_metric_lbl);
+    if !is_admin {
+        let btn_elev_txt = to_wide_null("Elevate for Genshin");
+        let h_btn_elev = CreateWindowExW(
+            0,
+            to_wide_null("BUTTON").as_ptr(),
+            btn_elev_txt.as_ptr(),
+            WS_CHILD | WS_VISIBLE | (BS_PUSHBUTTON as u32),
+            232, 330, 140, 26,
+            hwnd,
+            ID_BTN_ELEVATE as HMENU,
+            hinstance,
+            null_mut(),
+        );
+        SendMessageW(h_btn_elev, WM_SETFONT, font_body as usize, 1);
+        create_label("Mute: Ctrl+Shift+M", 385, 335, 150, 20, font_metric_lbl);
+    } else {
+        create_label("Global Mute: Ctrl + Shift + M", 345, 333, 190, 20, font_metric_lbl);
+    }
 
     // -------------------------------------------------------------
     // CARD 4: Real-Time Engine Telemetry (6 Metric Badges)
     // -------------------------------------------------------------
     // Row 1
     create_label("DISPATCH LATENCY", 48, 412, 135, 16, font_metric_lbl);
-    let h_val_dispatch = create_label("0.23 ms", 48, 430, 135, 24, font_metric_val);
+    let h_val_dispatch = create_label("-- ms", 48, 430, 135, 24, font_metric_val);
 
     create_label("WASAPI BUFFER", 213, 412, 135, 16, font_metric_lbl);
-    let h_val_buffer = create_label("22.00 ms", 213, 430, 135, 24, font_metric_val);
+    let h_val_buffer = create_label("-- ms", 213, 430, 135, 24, font_metric_val);
 
     create_label("POLYPHONIC VOICES", 378, 412, 135, 16, font_metric_lbl);
     let h_val_voices = create_label("0 / 64", 378, 430, 135, 24, font_metric_val);
@@ -565,13 +597,20 @@ unsafe fn create_ui_controls(hwnd: HWND, hinstance: HMODULE, h_logo_icon: HICON,
     let h_val_key_pos = create_label("Ready", 48, 490, 140, 24, font_metric_val);
 
     create_label("PROCESS RAM & CPU", 213, 472, 135, 16, font_metric_lbl);
-    let h_val_ram_cpu = create_label("18.1 MB | 0%", 213, 490, 135, 24, font_metric_val);
+    let h_val_ram_cpu = create_label("0.0M|0%", 213, 490, 135, 24, font_metric_val);
 
     create_label("TOTAL KEYSTROKES", 378, 472, 135, 16, font_metric_lbl);
     let h_val_keys = create_label("0", 378, 490, 135, 24, font_metric_val);
 
-    // Footer note
-    create_label("Dynamic 2D spatial engine active • Zero background CPU • Lock-free SPSC • Non-keylogging", 38, 545, 510, 18, font_metric_lbl);
+    // Footer status note (live backend health)
+    let h_footer_status = create_label(
+        "Initializing audio & input engines...",
+        38,
+        545,
+        510,
+        18,
+        font_metric_lbl,
+    );
 
     // Save handles into UI_HANDLES Cell
     UI_HANDLES.set(UiHandles {
@@ -588,6 +627,7 @@ unsafe fn create_ui_controls(hwnd: HWND, hinstance: HMODULE, h_logo_icon: HICON,
         h_val_key_pos,
         h_val_ram_cpu,
         h_val_keys,
+        h_footer_status,
         h_logo_icon,
         is_admin,
     });
@@ -649,6 +689,25 @@ unsafe fn remove_tray_icon(hwnd: HWND) {
     Shell_NotifyIconW(NIM_DELETE, &nid);
 }
 
+unsafe fn relaunch_elevated_on_demand(hwnd: HWND) {
+    if let Ok(exe_path) = std::env::current_exe() {
+        let exe_wide = to_wide_null(&exe_path.to_string_lossy());
+        let verb_wide = to_wide_null("runas");
+        let args_wide = to_wide_null("--wait-for-handoff");
+        let res = ShellExecuteW(
+            hwnd,
+            verb_wide.as_ptr(),
+            exe_wide.as_ptr(),
+            args_wide.as_ptr(),
+            null_mut(),
+            SW_SHOW,
+        );
+        if (res as usize) > 32 {
+            DestroyWindow(hwnd);
+        }
+    }
+}
+
 unsafe extern "system" fn main_window_wnd_proc(
     hwnd: HWND,
     msg: u32,
@@ -707,16 +766,16 @@ unsafe extern "system" fn main_window_wnd_proc(
 
             SelectObject(hdc, theme.font_subtitle as _);
             SetTextColor(hdc, COLOR_TEXT_MUTED);
-            TextOutW(hdc, 92, 44, to_wide_null("Ultra-Low Latency Windows 11 Mechanical Sound Engine").as_ptr(), 52);
+            TextOutW(hdc, 92, 44, to_wide_null("Ultra-Low Latency Windows 11 Sound Engine").as_ptr(), 41);
 
             SelectObject(hdc, theme.font_section as _);
             if handles.is_admin {
                 SetTextColor(hdc, COLOR_TEXT_EMERALD);
-                let badge = to_wide_null("[ GAME READY: ELEVATED ]  Full Genshin Impact & Anti-Cheat Compatibility");
+                let badge = to_wide_null("[ GAME READY: ELEVATED ]  Genshin & Anti-Cheat Ready");
                 TextOutW(hdc, 92, 64, badge.as_ptr(), (badge.len() - 1) as i32);
             } else {
-                SetTextColor(hdc, rgb(245, 158, 11));
-                let badge = to_wide_null("[ STANDARD USER ]  Run as Administrator for full Genshin Impact compatibility");
+                SetTextColor(hdc, COLOR_TEXT_CYAN);
+                let badge = to_wide_null("[ STANDARD MODE ]  Zero UAC Prompt • Ready for Desktop");
                 TextOutW(hdc, 92, 64, badge.as_ptr(), (badge.len() - 1) as i32);
             }
 
@@ -745,7 +804,9 @@ unsafe extern "system" fn main_window_wnd_proc(
 
             SetBkMode(hdc, TRANSPARENT as i32);
 
-            let (brush, text_color) = if is_tile_val {
+            let (brush, text_color) = if h_ctl == handles.h_footer_status {
+                (theme.brush_bg, COLOR_TEXT_MUTED)
+            } else if is_tile_val {
                 if h_ctl == handles.h_val_ram_cpu {
                     (theme.brush_tile, COLOR_TEXT_EMERALD)
                 } else if h_ctl == handles.h_val_keys {
@@ -805,6 +866,9 @@ unsafe extern "system" fn main_window_wnd_proc(
                         let _ = save_config(cfg);
                     });
                 }
+                ID_BTN_ELEVATE => {
+                    relaunch_elevated_on_demand(hwnd);
+                }
                 ID_BTN_TEST => {
                     with_cmd_tx(|tx| {
                         let _ = tx.send(EngineCommand::TriggerTestSound);
@@ -812,9 +876,23 @@ unsafe extern "system" fn main_window_wnd_proc(
                 }
                 ID_COMBO_DEVICE => {
                     let code = (wparam >> 16) & 0xFFFF;
-                    if code == 1 { // CBN_SELCHANGE
+                    if code == 1 {
+                        // CBN_SELCHANGE
+                        let handles = UI_HANDLES.get();
+                        let sel = SendMessageW(handles.h_combo_device, CB_GETCURSEL, 0, 0);
+                        let dev_id = if sel <= 0 {
+                            None
+                        } else {
+                            UI_DEVICES.with(|d| {
+                                d.borrow().get((sel - 1) as usize).map(|(id, _)| id.clone())
+                            })
+                        };
+                        with_config_mut(|cfg| {
+                            cfg.selected_device_id = dev_id.clone();
+                            let _ = save_config(cfg);
+                        });
                         with_cmd_tx(|tx| {
-                            let _ = tx.send(EngineCommand::ReinitDevice);
+                            let _ = tx.send(EngineCommand::SetDevice(dev_id));
                         });
                     }
                 }
@@ -1001,4 +1079,12 @@ unsafe fn update_diagnostics_display() {
     // 6. Keys
     let keys_text = format!("{}", diag.total_keystrokes);
     SetWindowTextW(handles.h_val_keys, to_wide_null(&keys_text).as_ptr());
+
+    // 7. Backend Health Footer
+    if !handles.h_footer_status.is_null() {
+        let audio_lbl = if diag.audio_active { "Audio: Online" } else { "Audio: Recovering..." };
+        let input_lbl = if diag.input_active { "RawInput: Active" } else { "RawInput: Starting..." };
+        let footer = format!("{} • {} • Lock-free SPSC • Non-keylogging", audio_lbl, input_lbl);
+        SetWindowTextW(handles.h_footer_status, to_wide_null(&footer).as_ptr());
+    }
 }

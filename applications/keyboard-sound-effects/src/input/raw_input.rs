@@ -1,14 +1,17 @@
 use std::cell::RefCell;
 use std::ptr::null_mut;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use std::thread;
+use std::time::Duration;
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::Performance::*;
 use windows_sys::Win32::UI::Input::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
+use crate::audio::wasapi::AudioDiagnostics;
+use crate::state::config::log_event;
 use crate::types::InputAudioEvent;
 
 /// 512-bit fixed bitset for zero-allocation, O(1) physical key state tracking.
@@ -59,19 +62,20 @@ thread_local! {
 
 pub fn spawn_raw_input_thread(
     event_producer: rtrb::Producer<InputAudioEvent>,
+    diagnostics: Arc<AudioDiagnostics>,
 ) -> thread::JoinHandle<()> {
-    *INITIAL_PRODUCER.lock().unwrap() = Some(event_producer);
+    *INITIAL_PRODUCER.lock().unwrap_or_else(|e| e.into_inner()) = Some(event_producer);
 
     thread::Builder::new()
         .name("RawInputListener".to_string())
         .spawn(move || {
-            run_raw_input_loop();
+            run_raw_input_loop(diagnostics);
         })
         .expect("Failed to spawn raw input thread")
 }
 
-fn run_raw_input_loop() {
-    let producer_opt = INITIAL_PRODUCER.lock().unwrap().take();
+fn run_raw_input_loop(diagnostics: Arc<AudioDiagnostics>) {
+    let producer_opt = INITIAL_PRODUCER.lock().unwrap_or_else(|e| e.into_inner()).take();
     if let Some(producer) = producer_opt {
         LISTENER_CONTEXT.with(|ctx| {
             *ctx.borrow_mut() = Some((producer, ScancodeBitset::new()));
@@ -98,65 +102,76 @@ fn run_raw_input_loop() {
         };
 
         if RegisterClassExW(&wnd_class) == 0 {
-            eprintln!("[RawInput] RegisterClassExW failed");
-            return;
-        }
-
-        // Top-level unshown window: required for RIDEV_INPUTSINK to receive WM_INPUT in Windows
-        let hwnd = CreateWindowExW(
-            WS_EX_TOOLWINDOW,
-            class_name.as_ptr(),
-            null_mut(),
-            WS_POPUP,
-            0,
-            0,
-            0,
-            0,
-            null_mut(),
-            null_mut(),
-            hinstance,
-            null_mut(),
-        );
-
-        if hwnd.is_null() {
-            eprintln!("[RawInput] CreateWindowExW failed");
-            return;
-        }
-
-        // Allow WM_INPUT through User Interface Privilege Isolation (UIPI)
-        // so input events are received seamlessly across integrity levels
-        ChangeWindowMessageFilterEx(hwnd, WM_INPUT, MSGFLT_ALLOW, null_mut());
-
-        // Register Raw Input for Keyboard (Usage Page 0x01, Usage 0x06)
-        let rid = RAWINPUTDEVICE {
-            usUsagePage: 0x01,
-            usUsage: 0x06,
-            dwFlags: RIDEV_INPUTSINK,
-            hwndTarget: hwnd,
-        };
-
-        let reg_ok = RegisterRawInputDevices(
-            &rid,
-            1,
-            std::mem::size_of::<RAWINPUTDEVICE>() as u32,
-        );
-
-        if reg_ok == 0 {
-            eprintln!("[RawInput] RegisterRawInputDevices failed");
-            return;
-        }
-
-        println!("[RawInput] Registered successfully with RIDEV_INPUTSINK (HWND: {:?})", hwnd);
-
-        let mut msg: MSG = std::mem::zeroed();
-        while RUNNING.load(Ordering::Relaxed) {
-            let res = GetMessageW(&mut msg, null_mut(), 0, 0);
-            if res <= 0 {
-                break;
+            let err = GetLastError();
+            if err != ERROR_CLASS_ALREADY_EXISTS {
+                log_event(&format!("[RawInput] RegisterClassExW failed (err={})", err));
+                return;
             }
-            TranslateMessage(&msg);
-            DispatchMessageW(&msg);
         }
+
+        while RUNNING.load(Ordering::Relaxed) {
+            diagnostics.input_active.store(false, Ordering::Relaxed);
+
+            // Top-level unshown window: required for RIDEV_INPUTSINK to receive WM_INPUT reliably
+            let hwnd = CreateWindowExW(
+                WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
+                class_name.as_ptr(),
+                null_mut(),
+                WS_POPUP,
+                0,
+                0,
+                0,
+                0,
+                null_mut(),
+                null_mut(),
+                hinstance,
+                null_mut(),
+            );
+
+            if hwnd.is_null() {
+                log_event(&format!("[RawInput] CreateWindowExW failed (err={}); retrying...", GetLastError()));
+                thread::sleep(Duration::from_millis(500));
+                continue;
+            }
+
+            // Allow WM_INPUT through User Interface Privilege Isolation (UIPI)
+            ChangeWindowMessageFilterEx(hwnd, WM_INPUT, MSGFLT_ALLOW, null_mut());
+
+            // Register Raw Input for Keyboard (Usage Page 0x01, Usage 0x06)
+            let rid = RAWINPUTDEVICE {
+                usUsagePage: 0x01,
+                usUsage: 0x06,
+                dwFlags: RIDEV_INPUTSINK,
+                hwndTarget: hwnd,
+            };
+
+            let reg_ok = RegisterRawInputDevices(
+                &rid,
+                1,
+                std::mem::size_of::<RAWINPUTDEVICE>() as u32,
+            );
+
+            if reg_ok == 0 {
+                log_event(&format!("[RawInput] RegisterRawInputDevices failed (err={}); retrying...", GetLastError()));
+                DestroyWindow(hwnd);
+                thread::sleep(Duration::from_millis(500));
+                continue;
+            }
+
+            diagnostics.input_active.store(true, Ordering::Relaxed);
+            log_event(&format!("[RawInput] Registered successfully with RIDEV_INPUTSINK (HWND={:?})", hwnd));
+
+            let mut msg: MSG = std::mem::zeroed();
+            while RUNNING.load(Ordering::Relaxed) {
+                let res = GetMessageW(&mut msg, null_mut(), 0, 0);
+                if res <= 0 {
+                    break;
+                }
+                TranslateMessage(&msg);
+                DispatchMessageW(&msg);
+            }
+        }
+        diagnostics.input_active.store(false, Ordering::Relaxed);
     }
 }
 

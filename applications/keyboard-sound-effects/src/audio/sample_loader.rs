@@ -68,6 +68,21 @@ pub fn decode_audio_file(path: &Path, target_rate: u32) -> Result<PcmBuffer, Str
 fn decode_wav_hound(path: &Path, target_rate: u32) -> Result<PcmBuffer, String> {
     let reader = hound::WavReader::open(path)
         .map_err(|e| format!("Failed to open WAV {}: {}", path.display(), e))?;
+    decode_wav_reader(reader, &path.display().to_string(), target_rate)
+}
+
+fn decode_wav_bytes(bytes: &[u8], label: &str, target_rate: u32) -> Result<PcmBuffer, String> {
+    let cursor = std::io::Cursor::new(bytes);
+    let reader = hound::WavReader::new(cursor)
+        .map_err(|e| format!("Failed to decode embedded WAV {}: {}", label, e))?;
+    decode_wav_reader(reader, label, target_rate)
+}
+
+fn decode_wav_reader<R: std::io::Read>(
+    reader: hound::WavReader<R>,
+    label: &str,
+    target_rate: u32,
+) -> Result<PcmBuffer, String> {
     let spec = reader.spec();
     let src_rate = spec.sample_rate;
     let channels = spec.channels;
@@ -86,7 +101,7 @@ fn decode_wav_hound(path: &Path, target_rate: u32) -> Result<PcmBuffer, String> 
     };
 
     if float_samples.is_empty() {
-        return Err(format!("Empty audio data in {}", path.display()));
+        return Err(format!("Empty audio data in {}", label));
     }
 
     // Convert to stereo if mono
@@ -241,6 +256,57 @@ fn resample_stereo_linear(input: &[f32], from_rate: u32, to_rate: u32) -> Vec<f3
 }
 
 impl LoadedSoundpack {
+    /// Embedded mechanical soundpack fallback so the binary remains fully functional
+    /// even if executed standalone without an adjacent `soundpacks/` folder.
+    pub fn embedded_fallback(target_rate: u32) -> Self {
+        let mut buffers = Vec::new();
+        let mut key_map = HashMap::new();
+
+        let press_wav = include_bytes!("../../soundpacks/default/KeyA_press.wav");
+        let release_wav = include_bytes!("../../soundpacks/default/KeyA_release.wav");
+        let space_press_wav = include_bytes!("../../soundpacks/default/Space_press.wav");
+        let space_release_wav = include_bytes!("../../soundpacks/default/Space_release.wav");
+
+        if let Ok(b) = decode_wav_bytes(press_wav, "embedded_press", target_rate) {
+            buffers.push(b);
+        }
+        let default_press_idx = 0;
+
+        let default_release_idx = if let Ok(b) = decode_wav_bytes(release_wav, "embedded_release", target_rate) {
+            buffers.push(b);
+            buffers.len() - 1
+        } else {
+            0
+        };
+
+        let mut scancode_map: [KeySoundPair; 512] = std::array::from_fn(|_| KeySoundPair::default());
+
+        if let (Ok(sp), Ok(sr)) = (
+            decode_wav_bytes(space_press_wav, "embedded_space_press", target_rate),
+            decode_wav_bytes(space_release_wav, "embedded_space_release", target_rate),
+        ) {
+            let sp_idx = buffers.len();
+            buffers.push(sp);
+            let sr_idx = buffers.len();
+            buffers.push(sr);
+            let space_pair = KeySoundPair {
+                press_buffer_idx: Some(sp_idx),
+                release_buffer_idx: Some(sr_idx),
+            };
+            key_map.insert("Space".to_string(), space_pair.clone());
+            scancode_map[0x39] = space_pair;
+        }
+
+        Self {
+            name: "Cherry MX Blue (Embedded Fallback)".to_string(),
+            buffers,
+            key_map,
+            scancode_map,
+            default_press_idx,
+            default_release_idx,
+        }
+    }
+
     pub fn load_pack(pack_dir: &Path, target_rate: u32) -> Result<Self, String> {
         let pack_json_path = pack_dir.join("soundpack.json");
         let config_json_path = pack_dir.join("config.json");
@@ -517,5 +583,20 @@ pub fn scancode_for_key_name(name: &str) -> Option<usize> {
         "Insert" => Some(256 + 0x52),
         "Delete" => Some(256 + 0x53),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_embedded_fallback_soundpack_decodes_cleanly() {
+        let pack = LoadedSoundpack::embedded_fallback(48000);
+        assert_eq!(pack.buffers.len(), 4, "Expected 4 embedded fallback buffers");
+        assert!(!pack.buffers[pack.default_press_idx].samples.is_empty());
+        assert!(!pack.buffers[pack.default_release_idx].samples.is_empty());
+        assert!(pack.scancode_map[0x39].press_buffer_idx.is_some());
+        assert!(pack.scancode_map[0x39].release_buffer_idx.is_some());
     }
 }

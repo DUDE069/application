@@ -21,6 +21,7 @@ pub enum EngineCommand {
     SetRepeat(bool),
     SetRelease(bool),
     SwitchSoundpack(String),
+    SetDevice(Option<String>),
     ReinitDevice,
     TriggerTestSound,
 }
@@ -38,6 +39,8 @@ pub struct DiagnosticsSnapshot {
     pub last_key_name: &'static str,
     pub last_pan_x: f32,
     pub last_pan_y: f32,
+    pub audio_active: bool,
+    pub input_active: bool,
 }
 
 impl Default for DiagnosticsSnapshot {
@@ -53,6 +56,8 @@ impl Default for DiagnosticsSnapshot {
             last_key_name: "None",
             last_pan_x: 0.0,
             last_pan_y: 0.0,
+            audio_active: false,
+            input_active: false,
         }
     }
 }
